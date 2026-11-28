@@ -31,14 +31,15 @@ h1{font-size:28px;line-height:1.25;margin:0 0 6px}
 h2{font-size:20px;margin:40px 0 12px}
 p{margin:0 0 16px}
 .date{color:var(--muted);font-size:15px;margin-bottom:24px}
-.intro{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
-@media (max-width:520px){.intro{grid-template-columns:1fr}}
+.intro{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:stretch}
+.intro p:last-child{margin-bottom:0}
+@media (max-width:520px){.intro{grid-template-columns:1fr}.intro .me{width:180px;height:240px}}
 figure{margin:24px 0}
 figure img{display:block;width:100%;height:auto;border-radius:4px}
 figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 .ph{background:var(--ph);border:1px dashed var(--line);border-radius:4px;aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;
   color:var(--muted);font-size:14px;text-align:center;padding:12px}
-.intro .me{display:block;width:150px;height:150px;object-fit:cover;border-radius:6px}
+.intro .me{display:block;width:100%;height:100%;min-height:240px;object-fit:cover;object-position:50% 30%;border-radius:6px}
 ul.projects{list-style:none;padding:0;margin:0;display:grid;gap:22px}
 ul.projects li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
 ul.projects .ph{aspect-ratio:4/3;font-size:12px;padding:6px}
@@ -79,7 +80,7 @@ pre code{font-size:inherit}
 <!-- HOME -->
 <main id="home" data-view>
   <div class="intro">
-    <img class="me" src="img/headshot.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="150" height="150">
+    <img class="me" src="img/headshot-tall.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="600" height="800">
     <div>
       <p>Hi, I’m Jasurbek. I’m from Uzbekistan and I study electrical engineering at Harvard (class of 2029).</p>
       <p>Most of what I build is small analog and mixed-signal circuits on a breadboard. Right now I’m learning Verilog, because I want to work on chips. Last summer I worked on humanoid robots at a startup in San Francisco.</p>
