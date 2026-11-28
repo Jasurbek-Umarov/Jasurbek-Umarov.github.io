@@ -25,12 +25,15 @@ body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--font);
 a{color:var(--link)}
 a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 nav{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:40px}
-nav .name{font-weight:600;color:var(--fg);text-decoration:none}
-nav .links{display:flex;gap:18px;font-size:15px}
+nav .name{font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+nav .links a{color:var(--muted);text-decoration:none}
+nav .links a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+nav .links a[aria-current="page"]{color:var(--fg);font-weight:600}
 h1{font-size:28px;line-height:1.25;margin:0 0 6px}
 h2{font-size:20px;margin:40px 0 12px}
 p{margin:0 0 16px}
-.date{color:var(--muted);font-size:15px;margin-bottom:24px}
+.date{color:var(--muted);font-size:15px;margin:4px 0 24px}
 .intro{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:stretch}
 .intro p:last-child{margin-bottom:0}
 @media (max-width:520px){.intro{grid-template-columns:1fr}.intro .me{width:180px;height:240px}}
@@ -44,7 +47,10 @@ ul.projects{list-style:none;padding:0;margin:0;display:grid;gap:22px}
 ul.projects li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
 ul.projects .ph{aspect-ratio:4/3;font-size:12px;padding:6px}
 ul.projects img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
-ul.projects a.t{font-weight:600}
+ul.projects a.t{font-weight:600;color:var(--fg);text-decoration:none}
+ul.projects a.t:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+ul.projects li img{transition:opacity .15s}
+ul.projects li:hover img{opacity:.85}
 ul.projects p{margin:2px 0 0;font-size:15.5px}
 ul.projects .when{color:var(--muted);font-size:14px}
 ul.plain{padding-left:20px;margin:0 0 16px}
@@ -64,7 +70,10 @@ figure img.zoom{cursor:zoom-in}
 .lb img{max-width:100%;max-height:85vh;width:auto;height:auto;border-radius:4px;background:#fff}
 .lb p{color:#ddd;font-size:14px;max-width:70ch;text-align:center;margin:0}
 .lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:none;border:1px solid #666;color:#eee;font:inherit;font-size:14px;border-radius:4px;padding:4px 10px;cursor:pointer}
-figure video{display:block;width:100%;height:auto;border-radius:4px;background:#000}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.pager a{text-decoration:none}
+.pager a:hover{text-decoration:underline;text-underline-offset:3px}
+figure video{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;margin:0 auto;border-radius:4px;background:#000}
 pre{background:var(--ph);border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 16px}
 pre code{font-size:inherit}
 </style>
@@ -74,7 +83,7 @@ pre code{font-size:inherit}
 <div class="wrap">
 <nav>
   <a class="name" href="#">Jasurbek Umarov</a>
-  <div class="links"><a href="#">Projects</a><a href="#about">About</a></div>
+  <div class="links"><a href="#" data-nav="projects">Projects</a><a href="#about" data-nav="about">About</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Jasurbek-Umarov" target="_blank" rel="noopener">GitHub</a></div>
 </nav>
 
 <!-- HOME -->
@@ -131,6 +140,7 @@ pre code{font-size:inherit}
 <main id="phone-wave" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Phone Wave, a walkie-talkie</h1>
+  <div class="date">Arduino Nano · C · Python · UDP · LM386</div>
   <p>The goal was simple: talk into one box, hear it come out of the other. Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
   <figure><img src="img/pw-units.jpg" alt="Two white cardboard walkie-talkie boxes with antennas, on the pavement outside the SEC" width="1434" height="1184"><figcaption>The two units outside the SEC. The antennas belong to the nRF24L01 radios, which you’ll read about below.</figcaption></figure>
   <figure><img src="img/pw-inside.jpg" alt="Breadboard inside a cardboard box with an Arduino Nano, two LEDs, a button, capacitors, a speaker and a 9 V battery" width="1080" height="620"><figcaption>Inside one unit: the Nano on the left, the green and red TX/RX LEDs, the push-to-talk button, the LM386 stage with its 330 µF output capacitor (the brown one), the speaker and a 9 V battery.</figcaption></figure>
@@ -205,13 +215,14 @@ pre code{font-size:inherit}
     <li>Check the serial budget. In talk mode the Nano sends a mode byte before every sample, so 8 kHz audio needs about 16,000 bytes per second, while 115200 baud carries about 11,500. Sending the mode byte only when it changes would fix that.</li>
   </ul>
   <p>The code: <a href="code/phonewave.ino.txt" target="_blank" rel="noopener">Arduino sketch</a> · <a href="code/bridge.py.txt" target="_blank" rel="noopener">Python bridge</a></p>
+  <nav class="pager"><a href="#">← All projects</a><a href="#sar-adc">Next: A 4-bit ADC from scratch →</a></nav>
 </main>
 
 <!-- SAR ADC -->
 <main id="sar-adc" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>A 4-bit ADC from scratch</h1>
-  <div class="date">Fall 2026 · ECE 152 labs, plus an FPGA version I’m working on now</div>
+  <div class="date">Fall 2026 · ECE 152 labs · Arduino C · Verilog in progress</div>
   <p>A successive-approximation ADC guesses the input voltage one bit at a time. It sets the top bit, asks a comparator whether the input is higher or lower, keeps or clears the bit, and moves to the next one. Four bits means four guesses.</p>
   <h2>The DAC</h2>
   <p>First I built the DAC that makes the guesses: an R-2R resistor ladder (10 kΩ and 20 kΩ) into an LM6482 op-amp. Each bit is switched by a VN2222 and a ZVP3306A MOSFET pair driven from Arduino pins, so each input to the ladder is either 0 V or 3.3 V.</p>
@@ -225,13 +236,14 @@ pre code{font-size:inherit}
   <p>This capture also shows a limit I didn’t plan for. The sine peaks around 3 V, but the DAC can only reach 2.1 V. Near the top of the wave every guess is too low, so the output just sits flat at full scale. To cover the whole input, I’d need to either scale the input down or raise the DAC’s range.</p>
   <h2>Now: the same thing in Verilog</h2>
   <p>That speed limit is why I’m rewriting the search logic as a state machine in Verilog, tested with a self-checking testbench in Icarus Verilog and GTKWave. The plan is to run it on an FPGA that drives the DAC and reads the comparator directly. I’ll post the waveforms here when it works.</p>
+  <nav class="pager"><a href="#">← All projects</a><a href="#audio-amp">Next: Three-stage audio amplifier →</a></nav>
 </main>
 
 <!-- AUDIO AMP -->
 <main id="audio-amp" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Three-stage audio amplifier</h1>
-  <div class="date">Fall 2026 · ECE 152 lab</div>
+  <div class="date">Fall 2026 · ECE 152 lab · TL081 · LM386 · LTspice</div>
   <p>Music from a laptop goes into a TL081 preamp, then a two-stage RC low-pass filter, then an LM386 power amp, and out of an 8 Ω speaker.</p>
   <figure><img src="img/amp-bench.jpg" alt="Three breadboards connected by jumper wires and scope probes, with an oscilloscope showing music in the background" width="1000" height="1331" style="max-width:520px"><figcaption>One breadboard per stage. From the bottom: the TL081 preamp with its gain pot, the RC filter, and the LM386 power amp. The scope in the back is showing music at three points in the chain.</figcaption></figure>
   <h2>Preamp</h2>
@@ -243,13 +255,14 @@ pre code{font-size:inherit}
   <h2>Debugging</h2>
   <p>When the full chain didn’t sound right, I went one stage at a time with the scope, checking each output before connecting the next. I also compared low gain with a loud source against high gain with a quiet source, to hear how noise changes.</p>
   <figure><img src="img/amp-music.jpg" alt="Oscilloscope showing three noisy music waveforms at different amplitudes" width="1200" height="904"><figcaption>A song playing through the whole chain. Yellow is the preamp input (about 348 mVpp), blue is the filter input after the gain (about 1.76 Vpp), and pink is what reaches the LM386 (about 422 mVpp).</figcaption></figure>
+  <nav class="pager"><a href="#">← All projects</a><a href="#humanola">Next: Summer at Humanola →</a></nav>
 </main>
 
 <!-- HUMANOLA -->
 <main id="humanola" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Summer at Humanola</h1>
-  <div class="date">May–August 2026 · Robotics Engineer Intern · San Francisco</div>
+  <div class="date">May–August 2026 · Robotics Engineer Intern · San Francisco · Unitree G1 · AgileX Piper · LeRobot</div>
   <p>Humanola is an embodied-AI startup. I spent the summer getting robots to move and collecting data to teach them.</p>
   <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-gantry.jpg" width="720" height="1280" style="max-width:360px"><source src="media/hm-g1-gantry.mp4" type="video/mp4"></video><figcaption>The G1 hanging from its safety gantry, moving its arms.</figcaption></figure>
   <h2>Humanoid teleoperation</h2>
@@ -268,6 +281,7 @@ pre code{font-size:inherit}
   <p>I trained a SmolVLA policy on 300+ real episodes, and it kept failing to complete grasps. I worked through the possible causes one at a time: camera setup, joint ordering, CAN bus faults, and jitter in the teleop data.</p>
   <h2>Simulation</h2>
   <p>I also fine-tuned GR00T N1.7 on 200+ VR demonstrations in Isaac Lab. The left- and right-hand policies reached 74% and 70% success over 58 simulated episodes.</p>
+  <nav class="pager"><a href="#">← All projects</a><a href="#phone-wave">Next: Phone Wave, a walkie-talkie →</a></nav>
 </main>
 
 <hr>
@@ -301,6 +315,7 @@ pre code{font-size:inherit}
     var id=(location.hash||'#home').slice(1)||'home';
     if(!document.getElementById(id)||!document.getElementById(id).hasAttribute('data-view')) id='home';
     views.forEach(function(v){v.hidden=v.id!==id;});
+    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===(id==='about'?'about':'projects')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show); show();
