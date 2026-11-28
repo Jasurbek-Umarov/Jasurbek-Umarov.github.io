@@ -88,7 +88,7 @@ pre code{font-size:inherit}
       <p>Teleoperating a Unitree G1 humanoid, collecting robot-arm data, and a lot of debugging.</p></div></li>
     <li><img src="img/thumb-phonewave.jpg" alt="" width="120" height="90">
       <div><a class="t" href="#phone-wave">Phone Wave, a walkie-talkie</a> <span class="when">· spring 2026</span>
-      <p>Two Arduinos sending voice to each other. The radio didn’t work, so we sent it over the network instead.</p></div></li>
+      <p>Two Arduinos sending voice to each other. The radio didn’t work, so I sent it over the network instead.</p></div></li>
     <li><img src="img/thumb-sar.jpg" alt="" width="120" height="90">
       <div><a class="t" href="#sar-adc">A 4-bit ADC from scratch</a> <span class="when">· fall 2026</span>
       <p>An R-2R DAC, a comparator and a binary search. Now moving the control logic onto an FPGA.</p></div></li>
@@ -113,7 +113,7 @@ pre code{font-size:inherit}
   <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering. I’m expected to graduate in May 2029.</p>
   <figure><img src="img/mountains.jpg" alt="Jasurbek leaning on a wooden post above green hills and lakes" width="924" height="1232" style="max-width:420px"><figcaption>Summer in the mountains.</figcaption></figure>
   <p>Classes that shaped what I build: ECE 152 (Circuits, Devices &amp; Transduction), ES50 (Intro to Electrical Engineering), and Physics. This spring I’m taking ECE 154, Advanced Mixed-Signal CMOS Circuits.</p>
-  <p>Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data. At Harvard I help run the Central Asian Students Association, and I led the team that organized our Navruz celebration.</p>
+  <p>Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data. At Harvard I help run the Central Asian Students Association, and I led the team that organized the association’s Navruz celebration.</p>
   <p>I’m also a competitive memory athlete. I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have medals from the Russian and Uzbekistan memory championships.</p>
   <h2>Contact</h2>
   <p>Email: jasurbekumarov@college.harvard.edu</p>
@@ -124,7 +124,6 @@ pre code{font-size:inherit}
 <main id="phone-wave" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Phone Wave, a walkie-talkie</h1>
-  <div class="date">Spring 2026 · ES50 final project, with one teammate</div>
   <p>The goal was simple: talk into one box, hear it come out of the other. Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
   <figure><img src="img/pw-units.jpg" alt="Two white cardboard walkie-talkie boxes with antennas, on the pavement outside the SEC" width="1434" height="1184"><figcaption>The two units outside the SEC. The antennas belong to the nRF24L01 radios, which you’ll read about below.</figcaption></figure>
   <figure><img src="img/pw-inside.jpg" alt="Breadboard inside a cardboard box with an Arduino Nano, two LEDs, a button, capacitors, a speaker and a 9 V battery" width="1080" height="620"><figcaption>Inside one unit: the Nano on the left, the green and red TX/RX LEDs, the push-to-talk button, the LM386 stage with its 330 µF output capacitor (the brown one), the speaker and a 9 V battery.</figcaption></figure>
@@ -188,8 +187,8 @@ pre code{font-size:inherit}
   <figure><video controls preload="metadata" playsinline poster="media/pw-audio-test.jpg" width="1280" height="720"><source src="media/pw-audio-test.mp4" type="video/mp4"></video><figcaption>Audio test through the speaker (sound on).</figcaption></figure>
 
   <h2>The radio that didn’t work</h2>
-  <p>We planned to use nRF24L01 radio modules for the wireless part. We tried a lot: better supply regulation, decoupling capacitors, different channels, data rates and power levels. The best we got was a link that held at about 5 cm.</p>
-  <p>With the deadline close, we switched plans. Each Nano talks to a laptop over USB at 115200 baud, and a Python script with two threads moves the audio: one thread reads samples from the Nano and sends them to the other laptop as 64-byte UDP packets, and the other receives packets and writes them to the Nano. It’s not a real walkie-talkie anymore, but it worked, and the rest of the audio chain is the same.</p>
+  <p>I planned to use nRF24L01 radio modules for the wireless part. I tried a lot: better supply regulation, decoupling capacitors, different channels, data rates and power levels. The best I got was a link that held at about 5 cm.</p>
+  <p>With the deadline close, I switched plans. Each Nano talks to a laptop over USB at 115200 baud, and a Python script with two threads moves the audio: one thread reads samples from the Nano and sends them to the other laptop as 64-byte UDP packets, and the other receives packets and writes them to the Nano. It’s not a real walkie-talkie anymore, but it worked, and the rest of the audio chain is the same.</p>
   <figure><video controls preload="metadata" playsinline poster="media/pw-build.jpg" width="1280" height="720"><source src="media/pw-build.mp4" type="video/mp4"></video><figcaption>A short walkthrough of the build.</figcaption></figure>
 
   <h2>What I’d do differently</h2>
@@ -259,7 +258,7 @@ pre code{font-size:inherit}
   <p>For two AgileX Piper arms on CAN bus, I built teleoperation from a keyboard, a gamepad and VR controllers, plus a pipeline to record demonstrations in LeRobot format. I published one of the datasets on <a href="https://huggingface.co/datasets/wonder-robot/pick_and_place_v2" target="_blank" rel="noopener">Hugging Face</a>.</p>
   <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-pick.jpg" width="1280" height="720"><source src="media/hm-piper-pick.mp4" type="video/mp4"></video><figcaption>A trained policy running both Piper arms on its own, with no one teleoperating: pick up the ball, drop it in the bowl.</figcaption></figure>
   <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-teleop.jpg" width="1280" height="720"><source src="media/hm-piper-teleop.mp4" type="video/mp4"></video><figcaption>Driving a single Piper arm from the laptop.</figcaption></figure>
-  <p>We trained a SmolVLA policy on 300+ real episodes, and it kept failing to complete grasps. I worked through the possible causes one at a time: camera setup, joint ordering, CAN bus faults, and jitter in the teleop data.</p>
+  <p>I trained a SmolVLA policy on 300+ real episodes, and it kept failing to complete grasps. I worked through the possible causes one at a time: camera setup, joint ordering, CAN bus faults, and jitter in the teleop data.</p>
   <h2>Simulation</h2>
   <p>I also fine-tuned GR00T N1.7 on 200+ VR demonstrations in Isaac Lab. The left- and right-hand policies reached 74% and 70% success over 58 simulated episodes.</p>
 </main>
