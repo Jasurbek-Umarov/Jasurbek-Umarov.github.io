@@ -1,0 +1,83 @@
+import serial
+import socket
+import threading
+import time
+
+from collections import deque
+
+tx_buffer = deque()
+
+SERIAL_PORT = "COM11"
+
+BAUD_RATE = 115200
+
+PACKET_SIZE = 64
+
+IP_ADDRESS = "10.250.120.46"
+PORT = 5005
+
+ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=1)
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind(("0.0.0.0", PORT))
+
+peer = ("10.250.120.46", PORT)
+mode = "rx"
+
+# reads from the serial monitor and checks if the data is transmission or receiving
+def serial_reader():
+    global mode, peer
+
+    while True:
+        data = ser.read(1)
+        if not data:
+            continue
+
+        # handles the mode
+        if data == b'\xFF':
+            mode = "tx"
+            continue
+        elif data == b'\x00':
+            mode = "rx"
+            continue
+
+        # obsolete audio code keep just in case
+        # if mode == "tx":
+        #     tx_buffer.append(data)
+        #     if len(tx_buffer) >= PACKET_SIZE and peer:
+        #         packet = b''.join(tx_buffer[:PACKET_SIZE])
+        #         tx_buffer[:] = tx_buffer[PACKET_SIZE:]
+        #         sock.sendto(packet, peer)
+        if mode == "tx":
+            tx_buffer.append(data[0])
+
+            if len(tx_buffer) >= PACKET_SIZE:
+                packet = bytes([tx_buffer.popleft() for _ in range(PACKET_SIZE)])
+                sock.sendto(packet, peer)
+
+        elif mode == "rx":
+            # ignore mode bytes, just forward
+            pass
+
+     
+# receives the UDP packets
+def udp_receiver():
+    global peer
+
+    while True:
+        data, addr = sock.recvfrom(PACKET_SIZE)
+        peer = addr
+
+        if mode == "rx": 
+            ser.write(data)  # forward to serial
+            time.sleep(1 / 32000)
+
+
+# runs two threads, one to constantly check the serial monitor for new information
+threading.Thread(target=serial_reader, daemon=True).start()
+# and another to receive data from the other laptop and write to the arduino
+threading.Thread(target=udp_receiver, daemon=True).start()
+
+# makes sure the threads keep running
+while True:
+    time.sleep(1)

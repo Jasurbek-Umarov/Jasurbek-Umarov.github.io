@@ -1,0 +1,93 @@
+const int micPin = A3;
+const int speakerPin = 9;
+const int BUTTON = 2;
+const int LED = 3;
+
+const int sample_rate = 8000;
+const int sample_delay = 1000000 / sample_rate;
+
+
+#define BUFFER_SIZE 256
+
+
+uint8_t buffer[BUFFER_SIZE];
+uint8_t head = 0;
+uint8_t tail = 0;
+
+uint8_t current_sample = 128;
+unsigned long last_time = 0;
+
+int count = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(speakerPin, OUTPUT);
+  pinMode(LED, OUTPUT);
+
+  TCCR1B &= ~_BV(CS11);
+}
+
+void loop() 
+{
+  if (digitalRead(BUTTON) == LOW) {
+
+    // TX MODE
+    Serial.write(0xFF);  // mode signal
+
+    audio_record();
+    digitalWrite(LED, HIGH);
+
+  } else {
+
+    // RX MODE
+    Serial.write(0x00);  // mode signal
+
+    audio_play();
+    digitalWrite(LED, LOW);
+  }
+}
+
+void audio_record()
+{
+  static unsigned long last_time = micros();
+
+  while (micros() - last_time < sample_delay) {
+    // waits to sample at the correct frequency
+  }
+
+  last_time += sample_delay;
+
+  int sample = analogRead(micPin);  // collecting sample
+  uint8_t out = sample >> 2;  // converting sample to 8 bits
+
+  Serial.write(out);
+}
+
+void audio_play()
+{
+  // reads from the serial monitor
+  while (Serial.available() > 0) {
+    uint8_t b = Serial.read();
+
+    uint8_t next_head = (head + 1) % BUFFER_SIZE;
+
+    if (next_head != tail) {  // prevents looping / duplicating information
+      buffer[head] = b;
+      head = next_head;
+    }
+  }
+
+  // play the audio
+  unsigned long now = micros();
+
+  while (now - last_time >= sample_delay) { // enforces the sample rate
+    last_time += sample_delay;
+
+    if (tail != head) { // prevents looping
+      current_sample = buffer[tail];
+      tail = (tail + 1) % BUFFER_SIZE;
+    }
+
+    analogWrite(speakerPin, current_sample);
+  }
+}

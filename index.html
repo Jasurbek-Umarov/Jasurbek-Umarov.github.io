@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasurbek Umarov</title>
+<meta name="description" content="Electrical engineering student at Harvard. Circuits, data converters and robots.">
+<meta property="og:title" content="Jasurbek Umarov">
+<meta property="og:description" content="Electrical engineering student at Harvard. Circuits, data converters and robots.">
+<meta property="og:image" content="https://jasurbek-umarov.github.io/thumb.jpg">
+<meta property="og:url" content="https://jasurbek-umarov.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: plain single-column personal site, one page per project (hash routes). */
+:root{--bg:#ffffff;--fg:#1b1b1b;--muted:#6b6b6b;--line:#e6e6e6;--link:#1a55c4;--ph:#f3f3f1;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--fg:#e8e8e8;--muted:#9a9a9a;--line:#2e2e2e;--link:#8fb3ff;--ph:#222;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161616;--fg:#e8e8e8;--muted:#9a9a9a;--line:#2e2e2e;--link:#8fb3ff;--ph:#222;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:680px;margin:0 auto;padding-block:32px 64px}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+nav{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:40px}
+nav .name{font-weight:600;color:var(--fg);text-decoration:none}
+nav .links{display:flex;gap:18px;font-size:15px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+h2{font-size:20px;margin:40px 0 12px}
+p{margin:0 0 16px}
+.date{color:var(--muted);font-size:15px;margin-bottom:24px}
+.intro{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+@media (max-width:520px){.intro{grid-template-columns:1fr}}
+figure{margin:24px 0}
+figure img{display:block;width:100%;height:auto;border-radius:4px}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.ph{background:var(--ph);border:1px dashed var(--line);border-radius:4px;aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;
+  color:var(--muted);font-size:14px;text-align:center;padding:12px}
+.intro .me{display:block;width:150px;height:150px;object-fit:cover;border-radius:6px}
+ul.projects{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+ul.projects li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+ul.projects .ph{aspect-ratio:4/3;font-size:12px;padding:6px}
+ul.projects img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+ul.projects a.t{font-weight:600}
+ul.projects p{margin:2px 0 0;font-size:15.5px}
+ul.projects .when{color:var(--muted);font-size:14px}
+ul.plain{padding-left:20px;margin:0 0 16px}
+ul.plain li{margin-bottom:6px}
+code{font-size:15px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
+footer{color:var(--muted);font-size:14px}
+.back{font-size:15px;display:inline-block;margin-bottom:20px}
+figure.diagram{overflow-x:auto}
+figure.diagram svg{display:block;width:100%;min-width:520px;height:auto;color:var(--fg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pair figure{margin:0}
+p.cap{font-size:14px;color:var(--muted);margin-top:6px}
+figure video{display:block;width:100%;height:auto;border-radius:4px;background:#000}
+pre{background:var(--ph);border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 16px}
+pre code{font-size:inherit}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav>
+  <a class="name" href="#">Jasurbek Umarov</a>
+  <div class="links"><a href="#">Projects</a><a href="#about">About</a></div>
+</nav>
+
+<!-- HOME -->
+<main id="home" data-view>
+  <div class="intro">
+    <img class="me" src="img/headshot.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="150" height="150">
+    <div>
+      <p>Hi, I’m Jasurbek. I’m from Uzbekistan and I study electrical engineering at Harvard (class of 2029).</p>
+      <p>Most of what I build is small analog and mixed-signal circuits on a breadboard. Right now I’m learning Verilog, because I want to work on chips. Last summer I worked on humanoid robots at a startup in San Francisco.</p>
+      <p>This page is where I keep notes on things I’ve built, including the parts that didn’t work.</p>
+    </div>
+  </div>
+
+  <h2>Projects</h2>
+  <ul class="projects">
+    <li><img src="img/thumb-phonewave.jpg" alt="" width="120" height="90">
+      <div><a class="t" href="#phone-wave">Phone Wave, a walkie-talkie</a> <span class="when">· spring 2026</span>
+      <p>Two Arduinos sending voice to each other. The radio didn’t work, so we sent it over the network instead.</p></div></li>
+    <li><img src="img/thumb-sar.jpg" alt="" width="120" height="90">
+      <div><a class="t" href="#sar-adc">A 4-bit ADC from scratch</a> <span class="when">· fall 2026</span>
+      <p>An R-2R DAC, a comparator and a binary search. Now moving the control logic onto an FPGA.</p></div></li>
+    <li><img src="img/thumb-amp.jpg" alt="" width="120" height="90">
+      <div><a class="t" href="#audio-amp">Three-stage audio amplifier</a> <span class="when">· fall 2026</span>
+      <p>Preamp, filter and power amp, debugged one stage at a time while playing music through it.</p></div></li>
+    <li><img src="img/thumb-humanola.jpg" alt="" width="120" height="90">
+      <div><a class="t" href="#humanola">Summer at Humanola</a> <span class="when">· summer 2026</span>
+      <p>Teleoperating a Unitree G1 humanoid, collecting robot-arm data, and a lot of debugging.</p></div></li>
+  </ul>
+
+  <h2>Smaller things from class</h2>
+  <ul class="plain">
+    <li><b>LED panel power model.</b> Decoded the WS2812 data line on a scope and predicted a 256-pixel panel’s power draw. Predicted 2.72 W, measured 2.716 W.</li>
+    <li><b>H-bridge.</b> Four MOSFETs driving a DC motor both ways with PWM.</li>
+    <li><b>Optical theremin.</b> A photocell controls pitch from 140 Hz to 2 kHz. I designed the filter for 1.88 kHz and measured 1.9 kHz.</li>
+    <li><b>Ultrasonic distance bar.</b> Read a US-100 sensor over UART and showed the distance on NeoPixels.</li>
+    <li><b>RLC ringing.</b> Hand calculation, LTspice and the scope all agreed on a 6.3 µs ringing period.</li>
+  </ul>
+</main>
+
+<!-- ABOUT -->
+<main id="about" data-view hidden>
+  <h1>About</h1>
+  <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering. I’m expected to graduate in May 2029.</p>
+  <figure><img src="img/mountains.jpg" alt="Jasurbek leaning on a wooden post above green hills and lakes" width="924" height="1232" style="max-width:420px"><figcaption>Summer in the mountains.</figcaption></figure>
+  <p>Classes that shaped what I build: ECE 152 (Circuits, Devices &amp; Transduction), ES50 (Intro to Electrical Engineering), and Physics. This spring I’m taking ECE 154, Advanced Mixed-Signal CMOS Circuits.</p>
+  <p>Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data. At Harvard I help run the Central Asian Students Association, and I led the team that organized our Navruz celebration.</p>
+  <p>I’m also a competitive memory athlete. I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have medals from the Russian and Uzbekistan memory championships.</p>
+  <h2>Contact</h2>
+  <p>Email: jasurbekumarov@college.harvard.edu</p>
+  <p><a href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn</a></p>
+</main>
+
+<!-- PHONE WAVE -->
+<main id="phone-wave" data-view hidden>
+  <a class="back" href="#">← All projects</a>
+  <h1>Phone Wave, a walkie-talkie</h1>
+  <div class="date">Spring 2026 · ES50 final project, with one teammate</div>
+  <p>The goal was simple: talk into one box, hear it come out of the other. Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
+  <figure><img src="img/pw-units.jpg" alt="Two white cardboard walkie-talkie boxes with antennas, on the pavement outside the SEC" width="1434" height="1184"><figcaption>The two units outside the SEC. The antennas belong to the nRF24L01 radios, which you’ll read about below.</figcaption></figure>
+  <figure><img src="img/pw-inside.jpg" alt="Breadboard inside a cardboard box with an Arduino Nano, two LEDs, a button, capacitors, a speaker and a 9 V battery" width="1080" height="620"><figcaption>Inside one unit: the Nano on the left, the green and red TX/RX LEDs, the push-to-talk button, the LM386 stage with its 330 µF output capacitor (the brown one), the speaker and a 9 V battery.</figcaption></figure>
+
+  <h2>Getting sound in and out</h2>
+  <p>While the button is held, the Nano reads the mic at 8 kHz, drops the 10-bit reading to 8 bits, and sends each sample out over serial. On the listening side, incoming bytes go into a 256-byte ring buffer, and the Nano plays one sample every 125 µs with PWM. An RC low-pass filter (1 kΩ plus a 1 kΩ pot, 22 nF, about 3.6 kHz) smooths the PWM into audio before the LM386.</p>
+  <figure class="diagram">
+  <svg viewBox="0 0 680 370" role="img" aria-label="Signal path: microphone into Nano A, USB serial to laptop A, UDP over Wi-Fi to laptop B, USB serial to Nano B, then RC filter, LM386 and speaker" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".45">
+      <rect x="2" y="2" width="300" height="146" rx="6"/>
+      <path d="M140 184 H302 V284 H602 V364 H140 Z"/>
+    </g>
+    <g font-size="11" fill="currentColor" opacity=".6"><text x="10" y="140">Unit A (talking)</text><text x="148" y="356">Unit B (listening)</text></g>
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="150" y="10" width="140" height="30" rx="4"/>
+      <rect x="10" y="70" width="110" height="46" rx="4"/>
+      <rect x="150" y="70" width="140" height="46" rx="4"/>
+      <rect x="450" y="70" width="140" height="46" rx="4"/>
+      <rect x="450" y="196" width="140" height="46" rx="4"/>
+      <rect x="150" y="192" width="140" height="56" rx="4"/>
+      <rect x="150" y="300" width="140" height="46" rx="4"/>
+      <rect x="330" y="300" width="120" height="46" rx="4"/>
+      <rect x="490" y="300" width="100" height="46" rx="4"/>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-size="12.5">
+      <text x="220" y="30">Push-to-talk button</text>
+      <text x="65" y="89" font-weight="600">MAX4466</text><text x="65" y="106" font-size="11" opacity=".7">mic + preamp</text>
+      <text x="220" y="89" font-weight="600">Nano A</text><text x="220" y="106" font-size="11" opacity=".7">ADC, 8 kHz, 8-bit</text>
+      <text x="520" y="89" font-weight="600">Laptop A</text><text x="520" y="106" font-size="11" opacity=".7">Python bridge</text>
+      <text x="520" y="215" font-weight="600">Laptop B</text><text x="520" y="232" font-size="11" opacity=".7">Python bridge</text>
+      <text x="220" y="210" font-weight="600">Nano B</text><text x="220" y="226" font-size="11" opacity=".7">256-byte ring buffer</text><text x="220" y="240" font-size="11" opacity=".7">PWM at 31.25 kHz</text>
+      <text x="220" y="319" font-weight="600">RC low-pass</text><text x="220" y="336" font-size="11" opacity=".7">≈ 3.6 kHz</text>
+      <text x="390" y="319" font-weight="600">LM386</text><text x="390" y="336" font-size="11" opacity=".7">+ 330 µF output cap</text>
+      <text x="540" y="328" font-weight="600">Speaker</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.4" fill="none">
+      <line x1="220" y1="40" x2="220" y2="68" marker-end="url(#ar)"/>
+      <line x1="120" y1="93" x2="148" y2="93" marker-end="url(#ar)"/>
+      <line x1="290" y1="93" x2="448" y2="93" marker-end="url(#ar)"/>
+      <line x1="520" y1="116" x2="520" y2="194" marker-end="url(#ar)" stroke="var(--link)" stroke-width="2"/>
+      <line x1="450" y1="219" x2="292" y2="219" marker-end="url(#ar)"/>
+      <line x1="220" y1="248" x2="220" y2="298" marker-end="url(#ar)"/>
+      <line x1="290" y1="323" x2="328" y2="323" marker-end="url(#ar)"/>
+      <line x1="450" y1="323" x2="488" y2="323" marker-end="url(#ar)"/>
+    </g>
+    <g fill="currentColor" font-size="11" text-anchor="middle">
+      <text x="370" y="85">USB serial, 115200 baud</text>
+      <text x="370" y="110" opacity=".7">samples + mode byte</text>
+      <text x="370" y="211">USB serial</text>
+      <text x="228" y="278" text-anchor="start" opacity=".7">PWM</text>
+      <text x="532" y="150" text-anchor="start" fill="var(--link)">UDP over Wi-Fi</text>
+      <text x="532" y="165" text-anchor="start" fill="var(--link)" opacity=".85">64-byte packets</text>
+    </g>
+  </svg>
+  <figcaption>Unit A talking to unit B. Both units have the same hardware, so either one can talk. The nRF24L01 radios were supposed to replace the two laptops and the Wi-Fi hop.</figcaption>
+  </figure>
+  <p>The first playback sounded awful. Pin 9 gets its PWM from Timer1, which runs at about 490 Hz by default. That’s right in the middle of the voice range, so the filter can’t remove it. The fix was one line in <code>setup()</code>:</p>
+<pre><code>TCCR1B &amp;= ~_BV(CS11);   // Timer1 prescaler 64 → 1, PWM on pin 9 goes to ~31.25 kHz</code></pre>
+  <p>With the carrier up at 31 kHz, the 3.6 kHz filter can separate it from the voice.</p>
+  <figure><video controls preload="metadata" playsinline poster="media/pw-audio-test.jpg" width="1280" height="720"><source src="media/pw-audio-test.mp4" type="video/mp4"></video><figcaption>Audio test through the speaker (sound on).</figcaption></figure>
+
+  <h2>The radio that didn’t work</h2>
+  <p>We planned to use nRF24L01 radio modules for the wireless part. We tried a lot: better supply regulation, decoupling capacitors, different channels, data rates and power levels. The best we got was a link that held at about 5 cm.</p>
+  <p>With the deadline close, we switched plans. Each Nano talks to a laptop over USB at 115200 baud, and a Python script with two threads moves the audio: one thread reads samples from the Nano and sends them to the other laptop as 64-byte UDP packets, and the other receives packets and writes them to the Nano. It’s not a real walkie-talkie anymore, but it worked, and the rest of the audio chain is the same.</p>
+  <figure><video controls preload="metadata" playsinline poster="media/pw-build.jpg" width="1280" height="720"><source src="media/pw-build.mp4" type="video/mp4"></video><figcaption>A short walkthrough of the build.</figcaption></figure>
+
+  <h2>What I’d do differently</h2>
+  <ul class="plain">
+    <li>Test the radio link on its own in week one, before building everything else around it.</li>
+    <li>Stop sending the mode byte in the same stream as the audio. The Nano marks “talking” with <code>0xFF</code> and “listening” with <code>0x00</code>, but a loud clipped sample can also be <code>0xFF</code> or <code>0x00</code>, and the bridge can’t tell them apart.</li>
+    <li>Check the serial budget. In talk mode the Nano sends a mode byte before every sample, so 8 kHz audio needs about 16,000 bytes per second, while 115200 baud carries about 11,500. Sending the mode byte only when it changes would fix that.</li>
+  </ul>
+  <p>The code: <a href="code/phonewave.ino.txt" target="_blank" rel="noopener">Arduino sketch</a> · <a href="code/bridge.py.txt" target="_blank" rel="noopener">Python bridge</a></p>
+</main>
+
+<!-- SAR ADC -->
+<main id="sar-adc" data-view hidden>
+  <a class="back" href="#">← All projects</a>
+  <h1>A 4-bit ADC from scratch</h1>
+  <div class="date">Fall 2026 · ECE 152 labs, plus an FPGA version I’m working on now</div>
+  <p>A successive-approximation ADC guesses the input voltage one bit at a time. It sets the top bit, asks a comparator whether the input is higher or lower, keeps or clears the bit, and moves to the next one. Four bits means four guesses.</p>
+  <h2>The DAC</h2>
+  <p>First I built the DAC that makes the guesses: an R-2R resistor ladder (10 kΩ and 20 kΩ) into an LM6482 op-amp. Each bit is switched by a VN2222 and a ZVP3306A MOSFET pair driven from Arduino pins, so each input to the ladder is either 0 V or 3.3 V.</p>
+  <figure><img src="img/sar-breadboard.jpg" alt="Breadboard with an Arduino MKR Zero, MOSFET switches, a resistor ladder, two op-amp chips and scope probes" width="900" height="1086" style="max-width:520px"><figcaption>The finished ADC. The Arduino MKR Zero is bottom left, the MOSFET switches run up the left side, and the resistor ladder and op-amp chips are on the right.</figcaption></figure>
+  <p>Stepping through all 16 codes gave a clean staircase from 0 to about 2.1 V.</p>
+  <figure><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a yellow 16-step staircase from 0 to 2.1 volts and a blue square wave" width="1200" height="693"><figcaption>Yellow is the DAC output, climbing 16 steps to 2.1 V and starting over. Blue is the lowest bit, which flips on every step.</figcaption></figure>
+  <p>Not everything matched. The top bit landed close to my calculation (1.12 V measured, 1.10 V predicted), but the lower bits were far off. For example, I measured 0.64 V where I expected 0.14 V. I haven’t pinned down why yet.</p>
+  <h2>Making it an ADC</h2>
+  <p>Next I added a comparator between the DAC output and the input voltage, and wrote the search loop in Arduino C. With 0.5 V and 1.5 V inputs, the comparator flipped where the staircase crossed the input. It could also follow a slow 1 Hz sine wave, but not much faster, because the Arduino spends most of its time on round-trips for each bit.</p>
+  <figure><img src="img/sar-sine.jpg" alt="Oscilloscope showing a blue sine wave, a yellow stepped approximation of it, and pink comparator pulses" width="1200" height="668"><figcaption>Digitizing a 1 Hz sine. Blue is the input, yellow is the DAC’s guesses, and pink is the comparator output. While the comparator is flipping back and forth, the ADC is tracking the input.</figcaption></figure>
+  <p>This capture also shows a limit I didn’t plan for. The sine peaks around 3 V, but the DAC can only reach 2.1 V. Near the top of the wave every guess is too low, so the output just sits flat at full scale. To cover the whole input, I’d need to either scale the input down or raise the DAC’s range.</p>
+  <h2>Now: the same thing in Verilog</h2>
+  <p>That speed limit is why I’m rewriting the search logic as a state machine in Verilog, tested with a self-checking testbench in Icarus Verilog and GTKWave. The plan is to run it on an FPGA that drives the DAC and reads the comparator directly. I’ll post the waveforms here when it works.</p>
+</main>
+
+<!-- AUDIO AMP -->
+<main id="audio-amp" data-view hidden>
+  <a class="back" href="#">← All projects</a>
+  <h1>Three-stage audio amplifier</h1>
+  <div class="date">Fall 2026 · ECE 152 lab</div>
+  <p>Music from a laptop goes into a TL081 preamp, then a two-stage RC low-pass filter, then an LM386 power amp, and out of an 8 Ω speaker.</p>
+  <figure><img src="img/amp-bench.jpg" alt="Three breadboards connected by jumper wires and scope probes, with an oscilloscope showing music in the background" width="1000" height="1331" style="max-width:520px"><figcaption>One breadboard per stage. From the bottom: the TL081 preamp with its gain pot, the RC filter, and the LM386 power amp. The scope in the back is showing music at three points in the chain.</figcaption></figure>
+  <h2>Preamp</h2>
+  <p>The input needed more than 10 kΩ of input impedance and a high-pass corner below 20 Hz, so I used 100 nF and 100 kΩ. The cutoff is 1/(2π · 100 kΩ · C), so C has to be above about 80 nF, and 100 nF is a common value just above that. The gain comes from a 2.2 kΩ resistor and a 10 kΩ pot, adjustable from 1 to about 5.5. At one setting I measured 96 mV in and 512 mV out, about 5.3×.</p>
+  <figure><img src="img/amp-sketch.jpg" alt="Hand-drawn schematic of a non-inverting TL081 amplifier with a 100 nF input capacitor, 100 kΩ input resistor, 2.2 kΩ gain resistor and 10 kΩ pot" width="1000" height="605"><figcaption>My sketch of the preamp before building it. Gain is 1 + R_pot / 2.2 kΩ, so turning the 10 kΩ pot sweeps it from 1 to about 5.5.</figcaption></figure>
+  <h2>Filter</h2>
+  <p>Each RC stage (6.2 kΩ, 100 nF) has a cutoff around 257 Hz on its own. Put two in a row and the second loads the first, so the combined cutoff drops to about 96 Hz. I checked this with an LTspice sweep from 10 Hz to 100 kHz. On the bench the output fell from about 160 mVpp at 250 Hz to 32 mVpp at 1 kHz.</p>
+  <figure><img src="img/amp-ltspice.jpg" alt="LTspice AC sweep from 10 Hz to 100 kHz above the two-stage RC filter schematic" width="1200" height="654"><figcaption>The LTspice sweep (.ac dec 100 10 100k) and the filter it’s simulating.</figcaption></figure>
+  <h2>Debugging</h2>
+  <p>When the full chain didn’t sound right, I went one stage at a time with the scope, checking each output before connecting the next. I also compared low gain with a loud source against high gain with a quiet source, to hear how noise changes.</p>
+  <figure><img src="img/amp-music.jpg" alt="Oscilloscope showing three noisy music waveforms at different amplitudes" width="1200" height="904"><figcaption>A song playing through the whole chain. Yellow is the preamp input (about 348 mVpp), blue is the filter input after the gain (about 1.76 Vpp), and pink is what reaches the LM386 (about 422 mVpp).</figcaption></figure>
+</main>
+
+<!-- HUMANOLA -->
+<main id="humanola" data-view hidden>
+  <a class="back" href="#">← All projects</a>
+  <h1>Summer at Humanola</h1>
+  <div class="date">May–August 2026 · Robotics Engineer Intern · San Francisco</div>
+  <p>Humanola is an embodied-AI startup. I spent the summer getting robots to move and collecting data to teach them.</p>
+  <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-gantry.jpg" width="720" height="1280" style="max-width:360px"><source src="media/hm-g1-gantry.mp4" type="video/mp4"></video><figcaption>The G1 hanging from its safety gantry, moving its arms.</figcaption></figure>
+  <h2>Humanoid teleoperation</h2>
+  <p>I set up NVIDIA’s SONIC whole-body teleoperation on a 29-DOF Unitree G1, so a person in a VR headset could control its arms, torso and legs in real time at 50 Hz.</p>
+  <div class="pair">
+    <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-teleop1.jpg" width="720" height="1280"><source src="media/hm-g1-teleop1.mp4" type="video/mp4"></video></figure>
+    <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-teleop2.jpg" width="720" height="1280"><source src="media/hm-g1-teleop2.mp4" type="video/mp4"></video></figure>
+  </div>
+  <p class="cap">Whole-body teleoperation: the operator in the back wears the VR headset, and the G1 copies their arms, torso and legs.</p>
+  <figure><video controls preload="metadata" playsinline muted poster="media/hm-vr-arms.jpg" width="1280" height="720"><source src="media/hm-vr-arms.mp4" type="video/mp4"></video><figcaption>VR teleoperation from the operator’s side, with the simulator running on the screens behind.</figcaption></figure>
+  <figure><img src="img/hm-mujoco.jpg" alt="A Unitree G1 humanoid model standing on a blue checkered floor in the MuJoCo simulator, shown on a curved monitor" width="1100" height="953"><figcaption>The G1 model in the MuJoCo simulator.</figcaption></figure>
+  <h2>Robot arm data, and a policy that wouldn’t grasp</h2>
+  <p>For two AgileX Piper arms on CAN bus, I built teleoperation from a keyboard, a gamepad and VR controllers, plus a pipeline to record demonstrations in LeRobot format. I published one of the datasets on <a href="https://huggingface.co/datasets/wonder-robot/pick_and_place_v2" target="_blank" rel="noopener">Hugging Face</a>.</p>
+  <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-pick.jpg" width="1280" height="720"><source src="media/hm-piper-pick.mp4" type="video/mp4"></video><figcaption>A trained policy running both Piper arms on its own, with no one teleoperating: pick up the ball, drop it in the bowl.</figcaption></figure>
+  <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-teleop.jpg" width="1280" height="720"><source src="media/hm-piper-teleop.mp4" type="video/mp4"></video><figcaption>Driving a single Piper arm from the laptop.</figcaption></figure>
+  <p>We trained a SmolVLA policy on 300+ real episodes, and it kept failing to complete grasps. I worked through the possible causes one at a time: camera setup, joint ordering, CAN bus faults, and jitter in the teleop data.</p>
+  <h2>Simulation</h2>
+  <p>I also fine-tuned GR00T N1.7 on 200+ VR demonstrations in Isaac Lab. The left- and right-hand policies reached 74% and 70% success over 58 simulated episodes.</p>
+</main>
+
+<hr>
+<footer>jasurbekumarov@college.harvard.edu · <a href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn</a></footer>
+</div>
+
+<script>
+(function(){
+  var views=document.querySelectorAll('[data-view]');
+  function show(){
+    var id=(location.hash||'#home').slice(1)||'home';
+    if(!document.getElementById(id)||!document.getElementById(id).hasAttribute('data-view')) id='home';
+    views.forEach(function(v){v.hidden=v.id!==id;});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+})();
+</script>
+
+</body>
+</html>
