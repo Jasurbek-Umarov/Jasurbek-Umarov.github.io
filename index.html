@@ -4,147 +4,383 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jasurbek Umarov</title>
-<meta name="description" content="Electrical engineering student at Harvard. Circuits, data converters and robots.">
+<meta name="description" content="Electrical engineering student at Harvard. I build analog and mixed-signal circuits and am exploring chip design.">
 <meta property="og:title" content="Jasurbek Umarov">
-<meta property="og:description" content="Electrical engineering student at Harvard. Circuits, data converters and robots.">
+<meta property="og:description" content="Electrical engineering student at Harvard. I build analog and mixed-signal circuits and am exploring chip design.">
 <meta property="og:image" content="https://jasurbek-umarov.github.io/thumb.jpg">
 <meta property="og:url" content="https://jasurbek-umarov.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f5f0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap">
 <style>
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 /* Layout: plain single-column personal site, one page per project (hash routes). */
-:root{--bg:#ffffff;--fg:#1b1b1b;--muted:#6b6b6b;--line:#e6e6e6;--link:#1a55c4;--ph:#f3f3f1;
-  --font:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--fg:#e8e8e8;--muted:#9a9a9a;--line:#2e2e2e;--link:#8fb3ff;--ph:#222;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#161616;--fg:#e8e8e8;--muted:#9a9a9a;--line:#2e2e2e;--link:#8fb3ff;--ph:#222;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--font);
+:root{--bg:#f7f5f0;--fg:#242830;--muted:#62666e;--line:#e2dfd8;--link:#176b68;--ph:#eeebe5;--surface:#ffffff;color-scheme:light;
+  --font:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--font);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:680px;margin:0 auto;padding-block:32px 64px}
 a{color:var(--link)}
 a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-nav{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:40px}
+nav{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:32px}
 nav .name{font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
-nav .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+body.home nav .name{display:none}
+body.home nav{justify-content:flex-end}
+nav .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}
 nav .links a{color:var(--muted);text-decoration:none}
 nav .links a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 nav .links a[aria-current="page"]{color:var(--fg);font-weight:600}
-h1{font-size:28px;line-height:1.25;margin:0 0 6px}
-h2{font-size:20px;margin:40px 0 12px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:48px 0 16px}
+.first{min-height:calc(100svh - 96px);display:grid;grid-template-rows:1fr auto;gap:32px}
+.first .intro{align-self:center;grid-template-columns:auto 1fr;gap:clamp(32px,4vw,72px);align-items:center}
+.first .intro .me{height:min(62svh,680px);width:auto;aspect-ratio:3/4;min-height:0;border-radius:16px}
+.first .intro p{font-size:clamp(17px,calc(.8vw + 1svh),24px);line-height:1.55;max-width:40em;margin-bottom:.9em}
+body.home .wrap>nav,body.home .wrap>hr,body.home .wrap>footer{width:min(1240px,calc(100vw - 64px));margin-left:calc(50% - min(620px,50vw - 32px));box-sizing:border-box}
+body.home main#home{width:min(1240px,calc(100vw - 64px));max-width:none;margin-left:calc(50% - min(620px,50vw - 32px))}
+body.home main#home ul.plain{max-width:65ch}
+@media (max-width:520px){body.home .wrap>nav,body.home .wrap>hr,body.home .wrap>footer,body.home main#home{width:auto;margin-left:0}}
+.first .intro p:last-child{margin-bottom:0}
+.cue{justify-self:center;display:inline-flex;gap:8px;align-items:center;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:15px}
+.cue:hover{color:var(--fg)}
+.cue span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.cue span{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(4px)}}}
+.about-one + h2{margin-top:64px}
+@media (max-width:520px){.first{min-height:0}.first .intro{display:block}.first .intro .me{height:128px;width:96px;aspect-ratio:auto;border-radius:8px}.first .intro p{font-size:17px}.cue{display:none}}
 p{margin:0 0 16px}
-.date{color:var(--muted);font-size:15px;margin:4px 0 24px}
-.intro{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:stretch}
+.date{color:var(--muted);font-size:15px;margin:0 0 32px}
+.intro{display:grid;grid-template-columns:208px 1fr;gap:32px;align-items:stretch}
 .intro p:last-child{margin-bottom:0}
-@media (max-width:520px){.intro{grid-template-columns:1fr}.intro .me{width:180px;height:240px}}
-figure{margin:24px 0}
+figure{margin:32px 0}
 figure img{display:block;width:100%;height:auto;border-radius:4px}
-figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .ph{background:var(--ph);border:1px dashed var(--line);border-radius:4px;aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;
   color:var(--muted);font-size:14px;text-align:center;padding:12px}
-.intro .me{display:block;width:100%;height:100%;min-height:240px;object-fit:cover;object-position:50% 30%;border-radius:6px}
-ul.projects{list-style:none;padding:0;margin:0;display:grid;gap:22px}
-ul.projects li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
-ul.projects .ph{aspect-ratio:4/3;font-size:12px;padding:6px}
-ul.projects img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
-ul.projects a.t{font-weight:600;color:var(--fg);text-decoration:none}
-ul.projects a.t:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-ul.projects li img{transition:opacity .15s}
-ul.projects li:hover img{opacity:.85}
-ul.projects p{margin:2px 0 0;font-size:15.5px}
-ul.projects .when{color:var(--muted);font-size:14px}
-ul.plain{padding-left:20px;margin:0 0 16px}
-ul.plain li{margin-bottom:6px}
+.intro .me{display:block;width:100%;height:100%;min-height:240px;object-fit:cover;object-position:50% 30%;border-radius:8px}
+@media (max-width:520px){.intro{display:block}.intro .me{float:left;width:96px;height:128px;min-height:0;margin:0 16px 8px 0}}
+ul.plain{padding-left:24px;margin:0 0 16px}
+ul.plain li{margin-bottom:8px}
 code{font-size:15px}
-hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 16px}
 footer{color:var(--muted);font-size:14px}
-.back{font-size:15px;display:inline-block;margin-bottom:20px}
+.back{font-size:15px;display:inline-block;margin-bottom:16px}
 figure.diagram{overflow-x:auto}
 figure.diagram svg{display:block;width:100%;min-width:520px;height:auto;color:var(--fg)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 .pair figure{margin:0}
-p.cap{font-size:14px;color:var(--muted);margin-top:6px}
+p.cap{font-size:14px;color:var(--muted);margin-top:8px}
 figure img.zoom{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:zoom-out;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb img{max-width:100%;max-height:85vh;width:auto;height:auto;border-radius:4px;background:#fff}
 .lb p{color:#ddd;font-size:14px;max-width:70ch;text-align:center;margin:0}
-.lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:none;border:1px solid #666;color:#eee;font:inherit;font-size:14px;border-radius:4px;padding:4px 10px;cursor:pointer}
-.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.lb button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:none;border:1px solid #666;color:#eee;font:inherit;font-size:14px;border-radius:4px;padding:4px 8px;cursor:pointer}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .pager a{text-decoration:none}
 .pager a:hover{text-decoration:underline;text-underline-offset:3px}
 figure video{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;margin:0 auto;border-radius:4px;background:#000}
-pre{background:var(--ph);border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 16px}
+pre{background:var(--ph);border:1px solid var(--line);border-radius:4px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 16px}
 pre code{font-size:inherit}
+
+h1,h2,nav .name{font-family:"Montserrat",var(--font);font-weight:600;letter-spacing:-.01em}
+h2{font-weight:700}
+h3{font-family:var(--font);font-weight:700}
+.wrap{max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:block;color:inherit;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(20,26,43,.10)}
+.card:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:16px}
+.card .when{font-size:13.5px;color:var(--muted)}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0}
+.card p{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.first .intro{grid-template-columns:1fr auto}
+.first .intro .me{order:2}
+@media (max-width:520px){.first .intro .me{float:right;margin:0 0 8px 16px}}
+
+.plist{display:grid;gap:32px}
+.sec-h,.plist,.bench{max-width:1040px;margin-left:auto;margin-right:auto}
+.sec-h{text-align:center}
+.prow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.gallery{outline:none}
+.gallery:focus-visible .frame{outline:2px solid var(--link);outline-offset:4px}
+.frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--ph)}
+.slide{position:absolute;inset:0}
+.slide img,.slide video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.slide.fit-contain img,.slide.fit-contain video{object-fit:contain;background:#eeebe5}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(16,19,27,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.nav:hover{background:rgba(16,19,27,.8)}
+.nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.prev{left:8px}.next{right:8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--link);border-color:var(--link)}
+.pinfo .when{font-size:14px;color:var(--muted)}
+.pinfo h3{font-size:24px;line-height:1.25;margin:8px 0 16px}
+.pinfo h3 a{color:var(--fg);text-decoration:none}
+.pinfo h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pinfo ul{margin:0 0 16px;padding-left:24px;display:grid;gap:8px}
+.pinfo li{font-size:16px;line-height:1.55}
+.pinfo li b{font-weight:600;color:var(--fg)}
+.pinfo .more{font-weight:600;font-size:15px;text-decoration:none}
+.pinfo .more:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.prow{grid-template-columns:1fr;gap:16px;padding:16px}.pinfo h3{font-size:20px;margin:8px 0}}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--link);color:var(--bg);border:1px solid var(--link)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{color:var(--fg);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (max-width:520px){.cta{clear:both}}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:16px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bcard figure{margin:0 0 8px}
+.bcard img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.bcard h3{font-size:16px;line-height:1.3;margin:0}
+.bcard p{font-size:14.5px;line-height:1.5;color:var(--muted);margin:0}
+.bcard p b{color:var(--fg);font-weight:600}
+.about-sec{max-width:1040px;margin:48px auto 0}
+#projects{scroll-margin-top:32px}
+.about-one{max-width:1040px;margin:16px auto 0;scroll-margin-top:32px}
+.about-one .sec-h{margin-top:0}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.about-one .about-text p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.about-one .about-text b{font-weight:700;color:var(--fg)}
+.about-one .contact-line{display:block;font-weight:400;color:var(--muted)}
+.resume-card{margin:24px 0 0;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:max-width .2s}
+.resume-card[open]{max-width:none}
+.resume-card summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.resume-card summary::-webkit-details-marker{display:none}
+.resume-card summary:hover{border-color:var(--muted)}
+.resume-head{display:flex;align-items:center;gap:8px;font-size:18px}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ph);color:var(--muted)}
+.resume-hint{font-size:15px;color:var(--muted)}
+.resume-body{padding:0 20px 20px}
+.resume-img img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.about-one .resume-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;font-size:15px;font-weight:700}
+.about-me{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:24px}.about-me{order:-1;max-width:240px}.about-one .about-text p{font-size:17px}}
+.about-card{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px}
+.about-text p{margin:0 0 16px;line-height:1.65}
+.contact-line{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:700;margin:24px 0 0!important}
+.about-photo{margin:0}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+@media (max-width:760px){.about-card{grid-template-columns:1fr;padding:16px}.about-photo{max-width:280px}}
+
+/* unslop: no boxed cards, thin rules instead */
+.frame{border-radius:6px}
+.pinfo .more{font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.about-me{border-radius:6px}
+.resume-line{margin:16px 0 0}
+.resume-line summary{list-style:none;cursor:pointer;display:inline}
+.resume-line summary::-webkit-details-marker{display:none}
+.resume-line .rlink{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.resume-line .rmeta{color:var(--muted);font-size:15px}
+.resume-line .hide,.resume-line[open] .show{display:none}
+.resume-line[open] .hide{display:inline}
+.resume-line .resume-img{display:block;margin-top:16px}
+.resume-img img{border-radius:2px}
+.about-one .resume-links{font-weight:400;margin:8px 0 0;text-decoration:underline}
+
+/* project boxes: stronger edge, clear gaps */
+:root{--card:#ffffff;--card-line:#e2dfd8;--card-shadow:0 1px 2px rgba(36,40,48,.05),0 8px 24px rgba(36,40,48,.07)}
+.plist{gap:48px}
+.prow{background:var(--card);border-color:var(--card-line);box-shadow:var(--card-shadow);padding:32px}
+.bench{gap:24px}
+.bcard{background:var(--card);border-color:var(--card-line);box-shadow:var(--card-shadow)}
+@media (max-width:760px){.plist{gap:32px}.prow{padding:16px}}
+
+/* readable line length + pager position */
+.about-one .about-text p{max-width:64ch}
+main[data-view]:not(#home) > p, main[data-view]:not(#home) > ul, main[data-view]:not(#home) > ol{max-width:66ch}
+.pager{align-items:baseline}
+
+/* momolabs: summary lede, clickable titles, button-like pager */
+.lede{font-size:20px;line-height:1.5;color:var(--fg);margin:0 0 24px;max-width:60ch}
+.pinfo h3 a::after{content:"→";display:inline-block;margin-left:8px;color:var(--muted);transition:transform .15s,color .15s}
+.pinfo h3 a:hover::after,.pinfo h3 a:focus-visible::after{transform:translateX(4px);color:var(--link)}
+.pager{border-top:0;padding-top:0;gap:16px}
+.pager a{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--card-line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600;transition:border-color .15s,background-color .15s}
+.pager a:hover{border-color:var(--link);text-decoration:none}
+.pager a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media (max-width:520px){.pager a{flex:1 1 100%;justify-content:center}}
+
+
+
+/* ===== restructure: hero, project cards, about, typography ===== */
+.hero{max-width:1040px;margin:24px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px}
+.hero-intro{font-size:21px;line-height:1.55;color:var(--muted);margin:0 0 32px;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn-teal{display:inline-flex;align-items:center;padding:12px 22px;border-radius:10px;background:var(--link);color:#fff;font-weight:700;text-decoration:none;transition:filter .15s}
+.btn-teal:hover{filter:brightness(1.1)}
+.btn-teal:focus-visible,.hero-resume:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.hero-resume{color:var(--fg);font-weight:600;text-decoration:none}
+.hero-resume:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+body.home main#home .sec-h{margin-top:88px}
+#projects{margin-top:96px}
+.about-one{margin-top:0}
+.prow{border-radius:12px}
+.frame{border-radius:8px}
+.pinfo h3 a::after{content:none}
+.psum{margin:0 0 16px;font-size:18px;line-height:1.6}
+.presult{margin:0 0 20px;font-size:16px;line-height:1.55;color:var(--muted)}
+.presult span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:4px}
+.pinfo .more{font-weight:700;text-decoration:none;color:var(--link)}
+.pinfo .more:hover{text-decoration:underline;text-underline-offset:4px}
+.bench{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.bench .bcard{flex:0 1 calc((100% - 48px)/3);box-sizing:border-box}
+@media (max-width:900px){.bench .bcard{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:520px){.bench .bcard{flex-basis:100%}}
+.bmore{margin-top:auto;font-size:15px;font-weight:700;text-decoration:none;color:var(--link)}
+.bmore:hover{text-decoration:underline;text-underline-offset:4px}
+.about-one .about-text p{font-size:18px;line-height:1.6;max-width:66ch}
+.about-sub{font-size:18px;margin:32px 0 8px}
+.about-grid{grid-template-columns:minmax(0,1fr) 280px}
+.about-photo{margin:0}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.about-photo figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.glance{margin:0 0 40px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:12px}
+.glance div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px}
+.glance dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link);padding-top:3px}
+.glance dd{margin:0;font-size:16px;line-height:1.55}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:24px;margin-top:8px}
+  .hero-photo{order:-1;max-width:200px}
+  .hero-intro{font-size:18px}
+  body.home main#home .sec-h,#projects{margin-top:64px}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{max-width:260px}
+  .glance div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body>
-
 <div class="wrap">
 <nav>
   <a class="name" href="#">Jasurbek Umarov</a>
-  <div class="links"><a href="#" data-nav="projects">Projects</a><a href="#about" data-nav="about">About</a></div>
+  <div class="links"><a href="#projects" data-nav="projects">Projects</a><a href="#about" data-nav="about">About</a></div>
 </nav>
 
 <!-- HOME -->
 <main id="home" data-view>
-  <div class="intro">
-    <img class="me" src="img/headshot-tall.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="600" height="800">
-    <div>
-      <p>Hi, I’m Jasurbek. I’m from Uzbekistan and I study electrical engineering at Harvard (class of 2029).</p>
-      <p>Most of my projects are analog and mixed-signal builds. Next I’m moving the logic into silicon-style design: I’m rewriting my ADC’s control loop in Verilog, and this spring I’m taking a course on mixed-signal CMOS. Last summer I worked on humanoid robots at a startup in San Francisco.</p>
-      <p>This page is where I keep notes on things I’ve built, including the parts that didn’t work.</p>
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-text">
+      <h1 id="hero-name">Jasurbek Umarov</h1>
+      <p class="hero-intro">Electrical engineering student at Harvard, from Uzbekistan.<br>I build analog and mixed-signal circuits and am exploring chip design.</p>
+      <div class="hero-cta"><a class="btn-teal" href="#projects" data-scroll="projects">View projects</a><a class="hero-resume" href="files/Jasurbek_Umarov_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></div>
     </div>
+    <img class="hero-photo" src="img/headshot-tall.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="600" height="800">
+  </section>
+
+  <h2 id="projects" class="sec-h">Featured projects</h2>
+  <div class="plist">
+    <article class="prow">
+      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="Summer at Humanola photos and videos">
+        <div class="frame"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="img/card-humanola-teleop.jpg" alt="Jasurbek in a VR headset with a Unitree G1 humanoid copying his raised arm" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-g1-teleop.jpg" aria-label="Whole-body VR teleoperation of the G1, sped up"><source src="media/loop-g1-teleop.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="3 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-piper.jpg" aria-label="A trained policy running two Piper arms, sped up"><source src="media/loop-piper.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="4 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-vr-arms.jpg" aria-label="VR arm teleoperation, sped up"><source src="media/loop-vr-arms.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="img/hm-mujoco.jpg" alt="The G1 model in the MuJoCo simulator" loading="lazy"></div>
+          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" class="dot" aria-label="Show slide 4"></button><button type="button" class="dot" aria-label="Show slide 5"></button></div>
+      </div>
+      <div class="pinfo">
+        <span class="when">Summer 2026 · Robotics Engineer Intern</span>
+        <h3><a href="#humanola">Summer at Humanola</a></h3>
+        <p class="psum">Built teleoperation and data-collection tools so people could drive a Unitree G1 humanoid and two robot arms, and turned those demonstrations into training data.</p>
+        <p class="presult"><span>Result</span>Whole-body VR teleop at 50 Hz, 300+ real-world episodes, and 74% / 70% task success in simulation.</p>
+        <a class="more" href="#humanola">Explore project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="prow">
+      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="Phone Wave, a walkie-talkie photos and videos">
+        <div class="frame"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="img/pw-units.jpg" alt="Two cardboard walkie-talkie units with antennas outside the SEC" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="img/pw-inside.jpg" alt="Breadboard inside one unit with an Arduino Nano, LEDs, LM386 and speaker" loading="lazy"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="3 of 3"><video class="loop" muted loop playsinline preload="none" poster="media/loop-pw-build.jpg" aria-label="Walkthrough of the Phone Wave build, sped up"><source src="media/loop-pw-build.mp4" type="video/mp4"></video></div>
+          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
+      </div>
+      <div class="pinfo">
+        <span class="when">Spring 2026</span>
+        <h3><a href="#phone-wave">Phone Wave, a walkie-talkie</a></h3>
+        <p class="psum">Two cardboard walkie-talkies built around Arduino Nanos that stream your voice from one box to the other.</p>
+        <p class="presult"><span>Result</span>A working voice link at 8 kHz over a UDP bridge, after fixing a 490 Hz PWM whine by moving Timer1 to 31.25 kHz.</p>
+        <a class="more" href="#phone-wave">Explore project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="prow">
+      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="A 4-bit ADC from scratch photos and videos">
+        <div class="frame"><div class="slide fit-contain" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a 16-step staircase from 0 to 2.1 volts" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="img/sar-breadboard.jpg" alt="The finished ADC breadboard with an Arduino MKR Zero and MOSFET switches" loading="lazy"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="img/sar-sine.jpg" alt="Oscilloscope capture of the ADC digitizing a 1 Hz sine wave" loading="lazy"></div>
+          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
+      </div>
+      <div class="pinfo">
+        <span class="when">Fall 2026</span>
+        <h3><a href="#sar-adc">A 4-bit ADC from scratch</a></h3>
+        <p class="psum">A 4-bit successive-approximation ADC built from an R-2R ladder, MOSFET switches and a comparator.</p>
+        <p class="presult"><span>Status</span>Resolves 16 levels over 0–2.1 V on the scope. Now porting the control logic to Verilog for an FPGA.</p>
+        <a class="more" href="#sar-adc">Explore project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="prow">
+      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="Three-stage audio amplifier photos and videos">
+        <div class="frame"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="img/card-amp.jpg" alt="Three breadboards connected by jumper wires and scope probes" loading="eager"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="img/amp-sketch.jpg" alt="Hand-drawn schematic of the TL081 preamp" loading="lazy"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="img/amp-ltspice.jpg" alt="LTspice AC sweep of the two-stage RC filter" loading="lazy"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="img/amp-music.jpg" alt="Oscilloscope showing music at three points in the chain" loading="lazy"></div>
+          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" class="dot" aria-label="Show slide 4"></button></div>
+      </div>
+      <div class="pinfo">
+        <span class="when">Fall 2026</span>
+        <h3><a href="#audio-amp">Three-stage audio amplifier</a></h3>
+        <p class="psum">A three-stage amplifier that plays music from a laptop through a speaker: TL081 preamp, two-stage RC low-pass filter and LM386 power amp.</p>
+        <p class="presult"><span>Result</span>5.3× preamp gain measured, and a filter cutoff of about 96 Hz that matched the LTspice sweep.</p>
+        <a class="more" href="#audio-amp">Explore project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
   </div>
 
-  <h2>Projects</h2>
-  <ul class="projects">
-    <li><img src="img/thumb-humanola.jpg" alt="" width="120" height="90">
-      <div><a class="t" href="#humanola">Summer at Humanola</a> <span class="when">· summer 2026</span>
-      <p>Teleoperating a Unitree G1 humanoid, collecting robot-arm data, and a lot of debugging.</p></div></li>
-    <li><img src="img/thumb-phonewave.jpg" alt="" width="120" height="90">
-      <div><a class="t" href="#phone-wave">Phone Wave, a walkie-talkie</a> <span class="when">· spring 2026</span>
-      <p>Two Arduinos sending voice to each other. The radio didn’t work, so I sent it over the network instead.</p></div></li>
-    <li><img src="img/thumb-sar.jpg" alt="" width="120" height="90">
-      <div><a class="t" href="#sar-adc">A 4-bit ADC from scratch</a> <span class="when">· fall 2026</span>
-      <p>An R-2R DAC, a comparator and a binary search. Now moving the control logic onto an FPGA.</p></div></li>
-    <li><img src="img/thumb-amp.jpg" alt="" width="120" height="90">
-      <div><a class="t" href="#audio-amp">Three-stage audio amplifier</a> <span class="when">· fall 2026</span>
-      <p>Preamp, filter and power amp, debugged one stage at a time while playing music through it.</p></div></li>
-  </ul>
+  <h2 class="sec-h">Other projects</h2>
+  <div class="bench"><article class="bcard"><figure><img src="img/bench-led.jpg" alt="256-pixel WS2812 panel lit in four colors" width="800" height="600"></figure><h3>LED panel power model</h3><p>Decoded the WS2812 data line on a scope and modeled a 256-pixel panel’s power draw. Predicted <b>2.72 W</b>, measured <b>2.716 W</b>.</p></article><article class="bcard"><figure><img src="img/bench-hbridge.jpg" alt="Breadboard H-bridge driving a small DC motor" width="800" height="600"></figure><h3>H-bridge motor driver</h3><p>Four MOSFETs driving a DC motor in both directions, with speed set by <b>PWM</b>.</p></article><article class="bcard"><figure><img src="img/bench-theremin.jpg" alt="Oscilloscope showing the theremin’s stepped DAC output" width="800" height="600"></figure><h3>Optical theremin</h3><p>A photocell sets the pitch from <b>140 Hz to 2 kHz</b>. Filter designed for 1.88 kHz, measured <b>1.9 kHz</b>.</p></article><article class="bcard"><figure><img src="img/bench-ultrasonic.jpg" alt="Arduino, ultrasonic sensor and a lit NeoPixel bar" width="800" height="600"></figure><h3>Ultrasonic distance bar</h3><p>Read a US-100 sensor over <b>UART</b> and showed the distance as a NeoPixel bar graph.</p></article><article class="bcard"><figure><img src="img/bench-rlc.jpg" alt="Oscilloscope capture of an RLC circuit ringing after a step" width="800" height="600"></figure><h3>RLC ringing</h3><p>Hand calculation, LTspice and the scope all agreed on a <b>6.3 µs</b> ringing period.</p></article></div>
 
-  <h2>Smaller things from class</h2>
-  <ul class="plain">
-    <li><b>LED panel power model.</b> Decoded the WS2812 data line on a scope and predicted a 256-pixel panel’s power draw. Predicted 2.72 W, measured 2.716 W.</li>
-    <li><b>H-bridge.</b> Four MOSFETs driving a DC motor both ways with PWM.</li>
-    <li><b>Optical theremin.</b> A photocell controls pitch from 140 Hz to 2 kHz. I designed the filter for 1.88 kHz and measured 1.9 kHz.</li>
-    <li><b>Ultrasonic distance bar.</b> Read a US-100 sensor over UART and showed the distance on NeoPixels.</li>
-    <li><b>RLC ringing.</b> Hand calculation, LTspice and the scope all agreed on a 6.3 µs ringing period.</li>
-  </ul>
+
+  <section class="about-one" id="about" aria-labelledby="about-h">
+    <h2 class="sec-h" id="about-h">About me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering (class of 2029). My focus is analog and mixed-signal circuits, and I’m working toward chip design.</p>
+        <p>This spring I’m taking ECE 154, Advanced Mixed-Signal CMOS Circuits. Before that came ECE 152 (Circuits, Devices &amp; Transduction), ES50 (Intro to Electrical Engineering) and Physics. On the side, I’m rewriting my ADC’s control loop in Verilog.</p>
+        <p>Last summer I was a robotics engineer intern at Humanola, a humanoid robotics startup in San Francisco. Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data.</p>
+        <h3 class="about-sub">Outside engineering</h3>
+        <p>I help run the Central Asian Students Association at Harvard and led the team that organized our Navruz celebration. I’m also a <b>competitive memory athlete</b>: I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have medals from the Russian and Uzbekistan memory championships.</p>
+        <p class="contact-line"><i>If you’d like to reach me, <a href="mailto:jasurbekumarov@college.harvard.edu">email me</a> or connect with me on <a href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn</a>.</i></p>
+        <details class="resume-line">
+          <summary><span class="rlink">Resume</span> <span class="rmeta show">(PDF, click to preview)</span><span class="rmeta hide">(click to hide)</span></summary>
+          <a class="resume-img" href="files/Jasurbek_Umarov_Resume.pdf" target="_blank" rel="noopener"><img src="img/resume-preview.jpg" alt="Jasurbek Umarov’s one-page resume" width="1700" height="2200"></a>
+          <p class="resume-links"><a href="files/Jasurbek_Umarov_Resume.pdf" target="_blank" rel="noopener">Open the PDF</a></p>
+        </details>
+      </div>
+      <figure class="about-photo"><img src="img/mountains-bright.jpg" alt="Jasurbek leaning on a wooden post above green hills and lakes" width="924" height="1232"><figcaption>Summer in the mountains back home.</figcaption></figure>
+    </div>
+  </section>
+
 </main>
 
-<!-- ABOUT -->
-<main id="about" data-view hidden>
-  <h1>About</h1>
-  <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering. I’m expected to graduate in May 2029.</p>
-  <figure><img src="img/mountains.jpg" alt="Jasurbek leaning on a wooden post above green hills and lakes" width="924" height="1232" style="max-width:420px"><figcaption>Summer in the mountains.</figcaption></figure>
-  <p>Classes that shaped what I build: ECE 152 (Circuits, Devices &amp; Transduction), ES50 (Intro to Electrical Engineering), and Physics. This spring I’m taking ECE 154, Advanced Mixed-Signal CMOS Circuits.</p>
-  <p>Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data. At Harvard I help run the Central Asian Students Association, and I led the team that organized the association’s Navruz celebration.</p>
-  <p>I’m also a competitive memory athlete. I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have medals from the Russian and Uzbekistan memory championships.</p>
-  <h2>Contact</h2>
-  <p>Email: jasurbekumarov@college.harvard.edu</p>
-  <p><a href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn</a></p>
-</main>
 
 <!-- PHONE WAVE -->
 <main id="phone-wave" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Phone Wave, a walkie-talkie</h1>
   <div class="date">Arduino Nano · C · Python · UDP · LM386</div>
-  <p>The goal was simple: talk into one box, hear it come out of the other. Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
+  <p class="lede">Two cardboard walkie-talkies: talk into one box, and your voice comes out of the other.</p>
+  <dl class="glance"><div><dt>Problem</dt><dd>Send your voice from one handheld box to another using cheap parts.</dd></div><div><dt>What I built</dt><dd>Both units: a MAX4466 mic sampled at 8 kHz on an Arduino Nano, a 256-byte ring buffer, PWM playback through an RC filter and LM386, and a two-thread Python UDP bridge.</dd></div><div><dt>Key decisions</dt><dd>Moved Timer1 PWM from 490 Hz to 31.25 kHz so the 3.6 kHz filter could remove the carrier. Switched from nRF24L01 radios to a UDP bridge when the radio link only held at about 5 cm.</dd></div><div><dt>Result</dt><dd>A working half-duplex voice link between the two boxes.</dd></div></dl>
+  <p>Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
   <figure><img src="img/pw-units.jpg" alt="Two white cardboard walkie-talkie boxes with antennas, on the pavement outside the SEC" width="1434" height="1184"><figcaption>The two units outside the SEC. The antennas belong to the nRF24L01 radios, which you’ll read about below.</figcaption></figure>
   <figure><img src="img/pw-inside.jpg" alt="Breadboard inside a cardboard box with an Arduino Nano, two LEDs, a button, capacitors, a speaker and a 9 V battery" width="1080" height="620"><figcaption>Inside one unit: the Nano on the left, the green and red TX/RX LEDs, the push-to-talk button, the LM386 stage with its 330 µF output capacitor (the brown one), the speaker and a 9 V battery.</figcaption></figure>
 
@@ -204,12 +440,12 @@ pre code{font-size:inherit}
   <p>The first playback sounded awful. Pin 9 gets its PWM from Timer1, which runs at about 490 Hz by default. That’s right in the middle of the voice range, so the filter can’t remove it. The fix was one line in <code>setup()</code>:</p>
 <pre><code>TCCR1B &amp;= ~_BV(CS11);   // Timer1 prescaler 64 → 1, PWM on pin 9 goes to ~31.25 kHz</code></pre>
   <p>With the carrier up at 31 kHz, the 3.6 kHz filter can separate it from the voice.</p>
-  <figure><video controls preload="metadata" playsinline poster="media/pw-audio-test.jpg" width="1280" height="720"><source src="media/pw-audio-test.mp4" type="video/mp4"></video><figcaption>Audio test through the speaker (sound on).</figcaption></figure>
+  <figure><video controls data-sound playsinline preload="metadata" poster="media/pw-audio-test.jpg" width="1280" height="720"><source src="media/pw-audio-test.mp4" type="video/mp4"></video><figcaption>Audio test through the speaker (sound on).</figcaption></figure>
 
   <h2>The radio that didn’t work</h2>
   <p>I planned to use nRF24L01 radio modules for the wireless part. I tried a lot: better supply regulation, decoupling capacitors, different channels, data rates and power levels. The best I got was a link that held at about 5 cm.</p>
   <p>With the deadline close, I switched plans. Each Nano talks to a laptop over USB at 115200 baud, and a Python script with two threads moves the audio: one thread reads samples from the Nano and sends them to the other laptop as 64-byte UDP packets, and the other receives packets and writes them to the Nano. It’s not a real walkie-talkie anymore, but it worked, and the rest of the audio chain is the same.</p>
-  <figure><video controls preload="metadata" playsinline poster="media/pw-build.jpg" width="1280" height="720"><source src="media/pw-build.mp4" type="video/mp4"></video><figcaption>A short walkthrough of the build.</figcaption></figure>
+  <figure><video controls data-sound playsinline preload="metadata" poster="media/pw-build.jpg" width="1280" height="720"><source src="media/pw-build.mp4" type="video/mp4"></video><figcaption>A short walkthrough of the build.</figcaption></figure>
 
   <h2>What I’d do differently</h2>
   <ul class="plain">
@@ -226,6 +462,8 @@ pre code{font-size:inherit}
   <a class="back" href="#">← All projects</a>
   <h1>A 4-bit ADC from scratch</h1>
   <div class="date">Fall 2026 · ECE 152 labs · Arduino C · Verilog in progress</div>
+  <p class="lede">A 4-bit analog-to-digital converter I built on a breadboard from resistors, MOSFET switches and a comparator. I’m now moving its control logic to Verilog.</p>
+  <dl class="glance"><div><dt>Problem</dt><dd>Turn an analog voltage into a 4-bit number using discrete parts.</dd></div><div><dt>What I built</dt><dd>An R-2R ladder DAC (10 kΩ / 20 kΩ) switched by VN2222 / ZVP3306A pairs into an LM6482, a comparator, and the SAR search loop in Arduino C.</dd></div><div><dt>Results</dt><dd>A clean 16-step staircase from 0 to about 2.1 V. The converter tracked 0.5 V and 1.5 V inputs and a slow 1 Hz sine.</dd></div></dl>
   <p>A successive-approximation ADC guesses the input voltage one bit at a time. It sets the top bit, asks a comparator whether the input is higher or lower, keeps or clears the bit, and moves to the next one. Four bits means four guesses.</p>
   <h2>The DAC</h2>
   <p>First I built the DAC that makes the guesses: an R-2R resistor ladder (10 kΩ and 20 kΩ) into an LM6482 op-amp. Each bit is switched by a VN2222 and a ZVP3306A MOSFET pair driven from Arduino pins, so each input to the ladder is either 0 V or 3.3 V.</p>
@@ -247,7 +485,9 @@ pre code{font-size:inherit}
   <a class="back" href="#">← All projects</a>
   <h1>Three-stage audio amplifier</h1>
   <div class="date">Fall 2026 · ECE 152 lab · TL081 · LM386 · LTspice</div>
-  <p>Music from a laptop goes into a TL081 preamp, then a two-stage RC low-pass filter, then an LM386 power amp, and out of an 8 Ω speaker.</p>
+  <p class="lede">A three-stage amplifier that plays music from a laptop through a speaker.</p>
+  <dl class="glance"><div><dt>Problem</dt><dd>Play music from a laptop through an 8 Ω speaker.</dd></div><div><dt>What I built</dt><dd>A TL081 preamp with 1–5.5× gain, a two-stage RC low-pass filter and an LM386 power stage.</dd></div><div><dt>Key decisions</dt><dd>100 nF and 100 kΩ at the input for more than 10 kΩ of input impedance and a corner below 20 Hz. Checked the filter’s stage loading in LTspice.</dd></div><div><dt>Results</dt><dd>5.3× preamp gain measured, and a combined filter cutoff of about 96 Hz instead of 257 Hz per stage, matching the LTspice sweep.</dd></div></dl>
+  <p>The music goes into a TL081 preamp, then a two-stage RC low-pass filter, then an LM386 power amp, and out of an 8 Ω speaker.</p>
   <figure><img src="img/amp-bench.jpg" alt="Three breadboards connected by jumper wires and scope probes, with an oscilloscope showing music in the background" width="1000" height="1331" style="max-width:520px"><figcaption>One breadboard per stage. From the bottom: the TL081 preamp with its gain pot, the RC filter, and the LM386 power amp. The scope in the back is showing music at three points in the chain.</figcaption></figure>
   <h2>Preamp</h2>
   <p>The input needed more than 10 kΩ of input impedance and a high-pass corner below 20 Hz, so I used 100 nF and 100 kΩ. The cutoff is 1/(2π · 100 kΩ · C), so C has to be above about 80 nF, and 100 nF is a common value just above that. The gain comes from a 2.2 kΩ resistor and a 10 kΩ pot, adjustable from 1 to about 5.5. At one setting I measured 96 mV in and 512 mV out, about 5.3×.</p>
@@ -266,21 +506,22 @@ pre code{font-size:inherit}
   <a class="back" href="#">← All projects</a>
   <h1>Summer at Humanola</h1>
   <div class="date">May–August 2026 · Robotics Engineer Intern · San Francisco · Unitree G1 · AgileX Piper · LeRobot</div>
-  <p>Humanola is an embodied-AI startup. I spent the summer getting robots to move and collecting data to teach them.</p>
-  <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-gantry.jpg" width="720" height="1280" style="max-width:360px"><source src="media/hm-g1-gantry.mp4" type="video/mp4"></video><figcaption>The G1 hanging from its safety gantry, moving its arms.</figcaption></figure>
+  <p class="lede">Humanola is an embodied-AI startup. I spent the summer getting robots to move and collecting data to teach them.</p>
+  <dl class="glance"><div><dt>Problem</dt><dd>Robots learn tasks from human demonstrations, so the team needed ways to control robots and record that data.</dd></div><div><dt>What I built</dt><dd>NVIDIA SONIC whole-body VR teleoperation on a 29-DOF Unitree G1, and keyboard, gamepad and VR teleop plus a LeRobot recording pipeline for two AgileX Piper arms.</dd></div><div><dt>Results</dt><dd>Real-time teleop at 50 Hz, 300+ real-world episodes (one dataset published on Hugging Face), and GR00T N1.7 reaching 74% / 70% success over 58 simulated episodes.</dd></div></dl>
+  <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-g1-gantry.jpg" width="720" height="1280" style="max-width:360px"><source src="media/hm-g1-gantry.mp4" type="video/mp4"></video><figcaption>The G1 hanging from its safety gantry, moving its arms.</figcaption></figure>
   <h2>Humanoid teleoperation</h2>
   <p>I set up NVIDIA’s SONIC whole-body teleoperation on a 29-DOF Unitree G1, so a person in a VR headset could control its arms, torso and legs in real time at 50 Hz.</p>
   <div class="pair">
-    <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-teleop1.jpg" width="720" height="1280"><source src="media/hm-g1-teleop1.mp4" type="video/mp4"></video></figure>
-    <figure><video controls preload="metadata" playsinline muted poster="media/hm-g1-teleop2.jpg" width="720" height="1280"><source src="media/hm-g1-teleop2.mp4" type="video/mp4"></video></figure>
+    <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-g1-teleop1.jpg" width="720" height="1280"><source src="media/hm-g1-teleop1.mp4" type="video/mp4"></video></figure>
+    <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-g1-teleop2.jpg" width="720" height="1280"><source src="media/hm-g1-teleop2.mp4" type="video/mp4"></video></figure>
   </div>
   <p class="cap">Whole-body teleoperation: the operator in the back wears the VR headset, and the G1 copies their arms, torso and legs.</p>
-  <figure><video controls preload="metadata" playsinline muted poster="media/hm-vr-arms.jpg" width="1280" height="720"><source src="media/hm-vr-arms.mp4" type="video/mp4"></video><figcaption>VR teleoperation from the operator’s side, with the simulator running on the screens behind.</figcaption></figure>
+  <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-vr-arms.jpg" width="1280" height="720"><source src="media/hm-vr-arms.mp4" type="video/mp4"></video><figcaption>VR teleoperation from the operator’s side, with the simulator running on the screens behind.</figcaption></figure>
   <figure><img src="img/hm-mujoco.jpg" alt="A Unitree G1 humanoid model standing on a blue checkered floor in the MuJoCo simulator, shown on a curved monitor" width="1100" height="953"><figcaption>The G1 model in the MuJoCo simulator.</figcaption></figure>
   <h2>Robot arm data, and a policy that wouldn’t grasp</h2>
   <p>For two AgileX Piper arms on CAN bus, I built teleoperation from a keyboard, a gamepad and VR controllers, plus a pipeline to record demonstrations in LeRobot format. I published one of the datasets on <a href="https://huggingface.co/datasets/wonder-robot/pick_and_place_v2" target="_blank" rel="noopener">Hugging Face</a>.</p>
-  <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-pick.jpg" width="1280" height="720"><source src="media/hm-piper-pick.mp4" type="video/mp4"></video><figcaption>A trained policy running both Piper arms on its own, with no one teleoperating: pick up the ball, drop it in the bowl.</figcaption></figure>
-  <figure><video controls preload="metadata" playsinline muted poster="media/hm-piper-teleop.jpg" width="1280" height="720"><source src="media/hm-piper-teleop.mp4" type="video/mp4"></video><figcaption>Driving a single Piper arm from the laptop.</figcaption></figure>
+  <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-piper-pick.jpg" width="1280" height="720"><source src="media/hm-piper-pick.mp4" type="video/mp4"></video><figcaption>A trained policy running both Piper arms on its own, with no one teleoperating: pick up the ball, drop it in the bowl.</figcaption></figure>
+  <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-piper-teleop.jpg" width="1280" height="720"><source src="media/hm-piper-teleop.mp4" type="video/mp4"></video><figcaption>Driving a single Piper arm from the laptop.</figcaption></figure>
   <p>I trained a SmolVLA policy on 300+ real episodes, and it kept failing to complete grasps. I worked through the possible causes one at a time: camera setup, joint ordering, CAN bus faults, and jitter in the teleop data.</p>
   <h2>Simulation</h2>
   <p>I also fine-tuned GR00T N1.7 on 200+ VR demonstrations in Isaac Lab. The left- and right-hand policies reached 74% and 70% success over 58 simulated episodes.</p>
@@ -312,18 +553,77 @@ pre code{font-size:inherit}
 })();
 </script>
 <script>
+document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var el=document.getElementById(a.getAttribute('data-scroll'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});});
+</script>
+<script>
+// Project galleries: arrows, dots, arrow keys and swipe; videos pause when you leave their slide.
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.gallery').forEach(function(g){
+  var slides=[].slice.call(g.querySelectorAll('.slide')), dots=[].slice.call(g.querySelectorAll('.dot')), i=0;
+  function go(n){
+    var v=slides[i].querySelector('video'); if(v) v.pause();
+    slides[i].hidden=true; dots[i].removeAttribute('aria-current');
+    i=(n+slides.length)%slides.length;
+    slides[i].hidden=false; dots[i].setAttribute('aria-current','true');
+    var nv=slides[i].querySelector('video.loop');
+    if(nv){ if(reduce){ nv.controls=true; } else { var p=nv.play(); if(p&&p.catch) p.catch(function(){ nv.controls=true; }); } }
+  }
+  g.querySelector('.prev').addEventListener('click',function(){go(i-1);});
+  g.querySelector('.next').addEventListener('click',function(){go(i+1);});
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){go(k);}); });
+  g.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);} if(e.key==='ArrowRight'){e.preventDefault();go(i+1);} });
+  var x0=null;
+  g.querySelector('.frame').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  g.querySelector('.frame').addEventListener('touchend',function(e){ if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(dx<0?i+1:i-1); x0=null; });
+});
+</script>
+<script>
+// Project pages: videos start on their own (muted, looping) when you scroll to them and pause when you scroll away.
+// No controls or sound; visitors who prefer reduced motion get a muted player to start it themselves.
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){ document.querySelectorAll('main:not(#home) figure video:not([data-sound])').forEach(function(v){ v.controls=true; }); return; }
+  var vids=[].slice.call(document.querySelectorAll('main:not(#home) figure video:not([data-sound])'));
+  vids.forEach(function(v){ v.muted=true; v.loop=true; v.setAttribute('playsinline',''); v.preload='metadata'; });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v=e.target;
+      if(e.isIntersecting && e.intersectionRatio>=.5){ if(v.paused && !v.dataset.userPaused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+      else if(!v.paused){ v.dataset.autoPausing='1'; v.pause(); setTimeout(function(){ delete v.dataset.autoPausing; },0); }
+    });
+  },{threshold:[0,.5]});
+  vids.forEach(function(v){
+    io.observe(v);
+    // if someone pauses a video themselves, don't restart it on them
+    v.addEventListener('pause',function(){ if(v.dataset.autoPausing!=='1' && document.visibilityState==='visible'){ var r=v.getBoundingClientRect(); if(r.top<innerHeight && r.bottom>0) v.dataset.userPaused='1'; } });
+    v.addEventListener('play',function(){ delete v.dataset.userPaused; });
+  });
+})();
+</script>
+<script>
 (function(){
   var views=document.querySelectorAll('[data-view]');
+  var homeY=0, lastView=null;
+  function setNav(cur){ document.querySelectorAll('[data-nav]').forEach(function(a){ if(cur && a.dataset.nav===cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
+  // remember where the visitor was on the homepage, and highlight the section in view
+  window.addEventListener('scroll',function(){
+    if(!document.body.classList.contains('home')) return;
+    homeY=window.scrollY;
+    var pr=document.getElementById('projects'), ab=document.getElementById('about'), lim=window.innerHeight*0.4;
+    setNav(ab && ab.getBoundingClientRect().top < lim ? 'about' : (pr && pr.getBoundingClientRect().top < lim ? 'projects' : null));
+  },{passive:true});
   function show(){
-    var id=(location.hash||'#home').slice(1)||'home';
-    if(!document.getElementById(id)||!document.getElementById(id).hasAttribute('data-view')) id='home';
+    var id=(location.hash||'#home').slice(1)||'home', target=null, el=document.getElementById(id);
+    if(!el || !el.hasAttribute('data-view')){ target=el; id='home'; }
+    var from=lastView; lastView=id;
     views.forEach(function(v){v.hidden=v.id!==id;});
-    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===(id==='about'?'about':'projects')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    window.scrollTo(0,0);
+    document.body.classList.toggle('home', id==='home');
+    if(id!=='home') setNav('projects');
+    if(target) setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },0);
+    else if(id==='home' && from && from!=='home') window.scrollTo(0,homeY);   // back from a project: return to the same spot
+    else window.scrollTo(0,0);
+    if(id==='home') window.dispatchEvent(new Event('scroll'));
   }
   window.addEventListener('hashchange',show); show();
 })();
 </script>
-
 </body>
 </html>
