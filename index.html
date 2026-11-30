@@ -194,7 +194,7 @@ h3{font-family:var(--font);font-weight:700}
 .about-one .resume-links{font-weight:400;margin:8px 0 0;text-decoration:underline}
 
 /* project boxes: stronger edge, clear gaps */
-:root{--card:#ffffff;--card-line:#e2dfd8;--card-shadow:0 1px 2px rgba(36,40,48,.05),0 8px 24px rgba(36,40,48,.07)}
+:root{--card:#ffffff;--card-line:#e2dfd8;--card-shadow:0 1px 2px rgba(36,40,48,.04),0 2px 8px rgba(36,40,48,.03)}
 .plist{gap:48px}
 .prow{background:var(--card);border-color:var(--card-line);box-shadow:var(--card-shadow);padding:32px}
 .bench{gap:24px}
@@ -280,6 +280,12 @@ button.hero-resume:hover{color:var(--link)}
 .resume-close{margin-left:auto;font:inherit;font-weight:600;color:var(--muted);background:none;border:0;cursor:pointer;padding:0}
 .resume-close:hover{color:var(--fg)}
 @media (max-width:520px){.resume-panel{padding:12px}button.hero-resume .hint{display:none}}
+
+/* refine: headings, hero links */
+body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter-spacing:-.01em;margin-bottom:24px}
+.hero-link{color:var(--fg);font-weight:600;text-decoration:none}
+.hero-link:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.hero-link:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -295,7 +301,7 @@ button.hero-resume:hover{color:var(--link)}
     <div class="hero-text">
       <h1 id="hero-name">Jasurbek Umarov</h1>
       <p class="hero-intro">Electrical engineering student at Harvard, from Uzbekistan.<br>I build analog and mixed-signal circuits and am exploring chip design.</p>
-      <div class="hero-cta"><a class="btn-teal" href="#projects" data-scroll="projects">View projects</a><button type="button" class="hero-resume" aria-expanded="false" aria-controls="resume-panel">Resume <span class="hint">· click to preview</span><span class="chev" aria-hidden="true">▾</span></button></div>
+      <div class="hero-cta"><a class="btn-teal" href="#projects" data-scroll="projects">View projects</a><button type="button" class="hero-resume" aria-expanded="false" aria-controls="resume-panel">Resume <span class="hint">· click to preview</span><span class="chev" aria-hidden="true">▾</span></button><a class="hero-link" href="mailto:jasurbekumarov@college.harvard.edu">Email <span aria-hidden="true">↗</span></a><a class="hero-link" href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>
     </div>
     <img class="hero-photo" src="img/headshot-tall.jpg" alt="Jasurbek Umarov sitting in an orange chair at the Harvard Science and Engineering Complex" width="600" height="800">
   </section>
@@ -307,6 +313,21 @@ button.hero-resume:hover{color:var(--link)}
   <h2 id="projects" class="sec-h">Featured projects</h2>
   <div class="plist">
     <article class="prow">
+      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="A 4-bit ADC from scratch photos and videos">
+        <div class="frame"><div class="slide fit-contain" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a 16-step staircase from 0 to 2.1 volts" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="img/sar-breadboard.jpg" alt="The finished ADC breadboard with an Arduino MKR Zero and MOSFET switches" loading="lazy"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="img/sar-sine.jpg" alt="Oscilloscope capture of the ADC digitizing a 1 Hz sine wave" loading="lazy"></div>
+          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
+      </div>
+      <div class="pinfo">
+        <span class="when">Fall 2026</span>
+        <h3><a href="#sar-adc">A 4-bit ADC from scratch</a></h3>
+        <p class="psum">A 4-bit successive-approximation ADC built from an R-2R ladder, MOSFET switches and a comparator.</p>
+        <p class="presult"><span>Status</span>Converts test inputs and tracks a 1 Hz sine. Now moving the control logic to Verilog.</p>
+        <a class="more" href="#sar-adc">Explore project <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="prow">
       <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="Summer at Humanola photos and videos">
         <div class="frame"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="img/card-humanola-teleop.jpg" alt="Jasurbek in a VR headset with a Unitree G1 humanoid copying his raised arm" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-g1-teleop.jpg" aria-label="Whole-body VR teleoperation of the G1, sped up"><source src="media/loop-g1-teleop.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="3 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-piper.jpg" aria-label="A trained policy running two Piper arms, sped up"><source src="media/loop-piper.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="4 of 5"><video class="loop" muted loop playsinline preload="none" poster="media/loop-vr-arms.jpg" aria-label="VR arm teleoperation, sped up"><source src="media/loop-vr-arms.mp4" type="video/mp4"></video></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="img/hm-mujoco.jpg" alt="The G1 model in the MuJoCo simulator" loading="lazy"></div>
           <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
@@ -317,7 +338,7 @@ button.hero-resume:hover{color:var(--link)}
         <span class="when">Summer 2026 · Robotics Engineer Intern</span>
         <h3><a href="#humanola">Summer at Humanola</a></h3>
         <p class="psum">Built teleoperation and data-collection tools so people could drive a Unitree G1 humanoid and two robot arms, and turned those demonstrations into training data.</p>
-        <p class="presult"><span>Result</span>Whole-body VR teleop at 50 Hz, 300+ real-world episodes, and 74% / 70% task success in simulation.</p>
+        <p class="presult"><span>Result</span>50 Hz whole-body VR teleop, 300+ real-world episodes, and 74% / 70% success for the left- and right-hand policies in simulation.</p>
         <a class="more" href="#humanola">Explore project <span aria-hidden="true">→</span></a>
       </div>
     </article>
@@ -332,23 +353,8 @@ button.hero-resume:hover{color:var(--link)}
         <span class="when">Spring 2026</span>
         <h3><a href="#phone-wave">Phone Wave, a walkie-talkie</a></h3>
         <p class="psum">Two cardboard walkie-talkies built around Arduino Nanos that stream your voice from one box to the other.</p>
-        <p class="presult"><span>Result</span>A working voice link at 8 kHz over a UDP bridge, after fixing a 490 Hz PWM whine by moving Timer1 to 31.25 kHz.</p>
+        <p class="presult"><span>Result</span>Built a working 8 kHz voice link and eliminated audible PWM interference.</p>
         <a class="more" href="#phone-wave">Explore project <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-    <article class="prow">
-      <div class="gallery" tabindex="0" aria-roledescription="carousel" aria-label="A 4-bit ADC from scratch photos and videos">
-        <div class="frame"><div class="slide fit-contain" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a 16-step staircase from 0 to 2.1 volts" loading="eager"></div><div class="slide" hidden role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="img/sar-breadboard.jpg" alt="The finished ADC breadboard with an Arduino MKR Zero and MOSFET switches" loading="lazy"></div><div class="slide fit-contain" hidden role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="img/sar-sine.jpg" alt="Oscilloscope capture of the ADC digitizing a 1 Hz sine wave" loading="lazy"></div>
-          <button type="button" class="nav prev" aria-label="Previous slide">‹</button><button type="button" class="nav next" aria-label="Next slide">›</button>
-        </div>
-        <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
-      </div>
-      <div class="pinfo">
-        <span class="when">Fall 2026</span>
-        <h3><a href="#sar-adc">A 4-bit ADC from scratch</a></h3>
-        <p class="psum">A 4-bit successive-approximation ADC built from an R-2R ladder, MOSFET switches and a comparator.</p>
-        <p class="presult"><span>Status</span>Resolves 16 levels over 0–2.1 V on the scope. Now porting the control logic to Verilog for an FPGA.</p>
-        <a class="more" href="#sar-adc">Explore project <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="prow">
@@ -362,7 +368,7 @@ button.hero-resume:hover{color:var(--link)}
         <span class="when">Fall 2026</span>
         <h3><a href="#audio-amp">Three-stage audio amplifier</a></h3>
         <p class="psum">A three-stage amplifier that plays music from a laptop through a speaker: TL081 preamp, two-stage RC low-pass filter and LM386 power amp.</p>
-        <p class="presult"><span>Result</span>5.3× preamp gain measured, and a filter cutoff of about 96 Hz that matched the LTspice sweep.</p>
+        <p class="presult"><span>Result</span>5.3× measured gain and a 96 Hz filter cutoff that matched LTspice.</p>
         <a class="more" href="#audio-amp">Explore project <span aria-hidden="true">→</span></a>
       </div>
     </article>
@@ -471,7 +477,7 @@ button.hero-resume:hover{color:var(--link)}
     <li>Check the serial budget. In talk mode the Nano sends a mode byte before every sample, so 8 kHz audio needs about 16,000 bytes per second, while 115200 baud carries about 11,500. Sending the mode byte only when it changes would fix that.</li>
   </ul>
   <p>The code: <a href="code/phonewave.ino.txt" target="_blank" rel="noopener">Arduino sketch</a> · <a href="code/bridge.py.txt" target="_blank" rel="noopener">Python bridge</a></p>
-  <nav class="pager"><a href="#">← All projects</a><a href="#sar-adc">Next: A 4-bit ADC from scratch →</a></nav>
+  <nav class="pager"><a href="#">← All projects</a><a href="#audio-amp">Next: Three-stage audio amplifier →</a></nav>
 </main>
 
 <!-- SAR ADC -->
@@ -480,21 +486,21 @@ button.hero-resume:hover{color:var(--link)}
   <h1>A 4-bit ADC from scratch</h1>
   <div class="date">Fall 2026 · ECE 152 labs · Arduino C · Verilog in progress</div>
   <p class="lede">A 4-bit analog-to-digital converter I built on a breadboard from resistors, MOSFET switches and a comparator. I’m now moving its control logic to Verilog.</p>
-  <dl class="glance"><div><dt>Problem</dt><dd>Turn an analog voltage into a 4-bit number using discrete parts.</dd></div><div><dt>What I built</dt><dd>An R-2R ladder DAC (10 kΩ / 20 kΩ) switched by VN2222 / ZVP3306A pairs into an LM6482, a comparator, and the SAR search loop in Arduino C.</dd></div><div><dt>Results</dt><dd>A clean 16-step staircase from 0 to about 2.1 V. The converter tracked 0.5 V and 1.5 V inputs and a slow 1 Hz sine.</dd></div></dl>
+  <dl class="glance"><div><dt>Problem</dt><dd>Turn an analog voltage into a 4-bit number using discrete parts.</dd></div><div><dt>What I built</dt><dd>An R-2R ladder DAC (10 kΩ / 20 kΩ) switched by VN2222 / ZVP3306A pairs into an LM6482, a comparator, and the SAR search loop in Arduino C.</dd></div><div><dt>DAC test</dt><dd>Stepping through all 16 codes gave a clean staircase from 0 to about 2.1 V.</dd></div><div><dt>ADC test</dt><dd>With 0.5 V and 1.5 V inputs, the comparator flipped where the staircase crossed the input, and the converter followed a slow 1 Hz sine.</dd></div></dl>
   <p>A successive-approximation ADC guesses the input voltage one bit at a time. It sets the top bit, asks a comparator whether the input is higher or lower, keeps or clears the bit, and moves to the next one. Four bits means four guesses.</p>
   <h2>The DAC</h2>
   <p>First I built the DAC that makes the guesses: an R-2R resistor ladder (10 kΩ and 20 kΩ) into an LM6482 op-amp. Each bit is switched by a VN2222 and a ZVP3306A MOSFET pair driven from Arduino pins, so each input to the ladder is either 0 V or 3.3 V.</p>
   <figure><img src="img/sar-breadboard.jpg" alt="Breadboard with an Arduino MKR Zero, MOSFET switches, a resistor ladder, two op-amp chips and scope probes" width="900" height="1086" style="max-width:520px"><figcaption>The finished ADC. The Arduino MKR Zero is bottom left, the MOSFET switches run up the left side, and the resistor ladder and op-amp chips are on the right.</figcaption></figure>
   <p>Stepping through all 16 codes gave a clean staircase from 0 to about 2.1 V.</p>
-  <figure><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a yellow 16-step staircase from 0 to 2.1 volts and a blue square wave" width="1200" height="693"><figcaption>Yellow is the DAC output, climbing 16 steps to 2.1 V and starting over. Blue is the lowest bit, which flips on every step.</figcaption></figure>
+  <figure><img src="img/sar-staircase.jpg" alt="Oscilloscope showing a yellow 16-step staircase from 0 to 2.1 volts and a blue square wave" width="1200" height="693"><figcaption><b>DAC test.</b> Yellow is the DAC output, climbing 16 steps to 2.1 V and starting over. Blue is the lowest bit, which flips on every step.</figcaption></figure>
   <p>Not everything matched. The top bit landed close to my calculation (1.12 V measured, 1.10 V predicted), but the lower bits were far off. For example, I measured 0.64 V where I expected 0.14 V. I haven’t pinned down why yet.</p>
   <h2>Making it an ADC</h2>
   <p>Next I added a comparator between the DAC output and the input voltage, and wrote the search loop in Arduino C. With 0.5 V and 1.5 V inputs, the comparator flipped where the staircase crossed the input. It could also follow a slow 1 Hz sine wave, but not much faster, because the Arduino spends most of its time on round-trips for each bit.</p>
-  <figure><img src="img/sar-sine.jpg" alt="Oscilloscope showing a blue sine wave, a yellow stepped approximation of it, and pink comparator pulses" width="1200" height="668"><figcaption>Digitizing a 1 Hz sine. Blue is the input, yellow is the DAC’s guesses, and pink is the comparator output. While the comparator is flipping back and forth, the ADC is tracking the input.</figcaption></figure>
+  <figure><img src="img/sar-sine.jpg" alt="Oscilloscope showing a blue sine wave, a yellow stepped approximation of it, and pink comparator pulses" width="1200" height="668"><figcaption><b>ADC test.</b> Digitizing a 1 Hz sine. Blue is the input, yellow is the DAC’s guesses, and pink is the comparator output. While the comparator is flipping back and forth, the ADC is tracking the input.</figcaption></figure>
   <p>This capture also shows a limit I didn’t plan for. The sine peaks around 3 V, but the DAC can only reach 2.1 V. Near the top of the wave every guess is too low, so the output just sits flat at full scale. To cover the whole input, I’d need to either scale the input down or raise the DAC’s range.</p>
   <h2>Now: the same thing in Verilog</h2>
   <p>That speed limit is why I’m rewriting the search logic as a state machine in Verilog, tested with a self-checking testbench in Icarus Verilog and GTKWave. The plan is to run it on an FPGA that drives the DAC and reads the comparator directly. I’ll post the waveforms here when it works.</p>
-  <nav class="pager"><a href="#">← All projects</a><a href="#audio-amp">Next: Three-stage audio amplifier →</a></nav>
+  <nav class="pager"><a href="#">← All projects</a><a href="#humanola">Next: Summer at Humanola →</a></nav>
 </main>
 
 <!-- AUDIO AMP -->
@@ -515,7 +521,7 @@ button.hero-resume:hover{color:var(--link)}
   <h2>Debugging</h2>
   <p>When the full chain didn’t sound right, I went one stage at a time with the scope, checking each output before connecting the next. I also compared low gain with a loud source against high gain with a quiet source, to hear how noise changes.</p>
   <figure><img src="img/amp-music.jpg" alt="Oscilloscope showing three noisy music waveforms at different amplitudes" width="1200" height="904"><figcaption>A song playing through the whole chain. Yellow is the preamp input (about 348 mVpp), blue is the filter input after the gain (about 1.76 Vpp), and pink is what reaches the LM386 (about 422 mVpp).</figcaption></figure>
-  <nav class="pager"><a href="#">← All projects</a><a href="#humanola">Next: Summer at Humanola →</a></nav>
+  <nav class="pager"><a href="#">← All projects</a><a href="#sar-adc">Next: A 4-bit ADC from scratch →</a></nav>
 </main>
 
 <!-- HUMANOLA -->
