@@ -38,6 +38,7 @@ nav .links a{color:var(--muted);text-decoration:none}
 nav .links a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 nav .links a[aria-current="page"]{color:var(--fg);font-weight:600}
 h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.back + h1{margin-bottom:24px}
 h2{font-size:20px;margin:48px 0 16px}
 .first{min-height:calc(100svh - 96px);display:grid;grid-template-rows:1fr auto;gap:32px}
 .first .intro{align-self:center;grid-template-columns:auto 1fr;gap:clamp(32px,4vw,72px);align-items:center}
@@ -320,7 +321,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
         <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
       </div>
       <div class="pinfo">
-        <span class="when">Fall 2026</span>
         <h3><a href="#sar-adc">A 4-bit ADC from scratch</a></h3>
         <p class="psum">A 4-bit successive-approximation ADC built from an R-2R ladder, MOSFET switches and a comparator.</p>
         <p class="presult"><span>Status</span>Converts test inputs and tracks a 1 Hz sine. Now moving the control logic to Verilog.</p>
@@ -335,7 +335,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
         <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" class="dot" aria-label="Show slide 4"></button><button type="button" class="dot" aria-label="Show slide 5"></button></div>
       </div>
       <div class="pinfo">
-        <span class="when">Summer 2026 · Robotics Engineer Intern</span>
         <h3><a href="#humanola">Summer at Humanola</a></h3>
         <p class="psum">Built teleoperation and data-collection tools so people could drive a Unitree G1 humanoid and two robot arms, and turned those demonstrations into training data.</p>
         <p class="presult"><span>Result</span>50 Hz whole-body VR teleop, 300+ real-world episodes, and 74% / 70% success for the left- and right-hand policies in simulation.</p>
@@ -350,7 +349,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
         <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button></div>
       </div>
       <div class="pinfo">
-        <span class="when">Spring 2026</span>
         <h3><a href="#phone-wave">Phone Wave, a walkie-talkie</a></h3>
         <p class="psum">Two cardboard walkie-talkies built around Arduino Nanos that stream your voice from one box to the other.</p>
         <p class="presult"><span>Result</span>Built a working 8 kHz voice link and eliminated audible PWM interference.</p>
@@ -365,7 +363,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
         <div class="dots"><button type="button" class="dot" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" class="dot" aria-label="Show slide 4"></button></div>
       </div>
       <div class="pinfo">
-        <span class="when">Fall 2026</span>
         <h3><a href="#audio-amp">Three-stage audio amplifier</a></h3>
         <p class="psum">A three-stage amplifier that plays music from a laptop through a speaker: TL081 preamp, two-stage RC low-pass filter and LM386 power amp.</p>
         <p class="presult"><span>Result</span>5.3× measured gain and a 96 Hz filter cutoff that matched LTspice.</p>
@@ -382,11 +379,11 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
     <h2 class="sec-h" id="about-h">About me</h2>
     <div class="about-grid">
       <div class="about-text">
-        <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering (class of 2029). My focus is analog and mixed-signal circuits, and I’m working toward chip design.</p>
+        <p>I grew up in Uzbekistan and came to Harvard to study electrical engineering. My focus is analog and mixed-signal circuits, and I’m working toward chip design.</p>
         <p>This spring I’m taking ECE 154, Advanced Mixed-Signal CMOS Circuits. Before that came ECE 152 (Circuits, Devices &amp; Transduction), ES50 (Intro to Electrical Engineering) and Physics. On the side, I’m rewriting my ADC’s control loop in Verilog.</p>
-        <p>Last summer I was a robotics engineer intern at Humanola, a humanoid robotics startup in San Francisco. Before college I interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data.</p>
+        <p>Last summer I was a robotics engineer intern at Humanola, a humanoid robotics startup in San Francisco. I also interned at Uzbekistan GTL, a gas-to-liquids plant in Kashkadarya, working with compressor and heat-exchanger data.</p>
         <h3 class="about-sub">Outside engineering</h3>
-        <p>I help run the Central Asian Students Association at Harvard and led the team that organized our Navruz celebration. I’m also a <b>competitive memory athlete</b>: I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have medals from the Russian and Uzbekistan memory championships.</p>
+        <p>I help run the Central Asian Students Association at Harvard and led the team that organized our Navruz celebration. I’m also a <b>competitive memory athlete</b>: I hold the Uzbekistan record for memorizing random words (61 in 5 minutes) and have 1 gold and 2 silver medals from the Russian and Uzbekistan memory championships.</p>
         <p class="contact-line"><i>If you’d like to reach me, <a href="mailto:jasurbekumarov@college.harvard.edu">email me</a> or connect with me on <a href="https://www.linkedin.com/in/jasurbek-umarov-541095275" target="_blank" rel="noopener">LinkedIn</a>.</i></p>
       </div>
       <figure class="about-photo"><img src="img/mountains-bright.jpg" alt="Jasurbek leaning on a wooden post above green hills and lakes" width="924" height="1232"><figcaption>Summer in the mountains back home.</figcaption></figure>
@@ -400,7 +397,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
 <main id="phone-wave" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Phone Wave, a walkie-talkie</h1>
-  <div class="date">Arduino Nano · C · Python · UDP · LM386</div>
   <p class="lede">Two cardboard walkie-talkies: talk into one box, and your voice comes out of the other.</p>
   <dl class="glance"><div><dt>Problem</dt><dd>Send your voice from one handheld box to another using cheap parts.</dd></div><div><dt>What I built</dt><dd>Both units: a MAX4466 mic sampled at 8 kHz on an Arduino Nano, a 256-byte ring buffer, PWM playback through an RC filter and LM386, and a two-thread Python UDP bridge.</dd></div><div><dt>Key decisions</dt><dd>Moved Timer1 PWM from 490 Hz to 31.25 kHz so the 3.6 kHz filter could remove the carrier. Switched from nRF24L01 radios to a UDP bridge when the radio link only held at about 5 cm.</dd></div><div><dt>Result</dt><dd>A working half-duplex voice link between the two boxes.</dd></div></dl>
   <p>Each side is an Arduino Nano with a MAX4466 microphone, a speaker, an LM386 amplifier and a push-to-talk button, all on a breadboard inside a cardboard box.</p>
@@ -484,7 +480,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
 <main id="sar-adc" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>A 4-bit ADC from scratch</h1>
-  <div class="date">Fall 2026 · ECE 152 labs · Arduino C · Verilog in progress</div>
   <p class="lede">A 4-bit analog-to-digital converter I built on a breadboard from resistors, MOSFET switches and a comparator. I’m now moving its control logic to Verilog.</p>
   <dl class="glance"><div><dt>Problem</dt><dd>Turn an analog voltage into a 4-bit number using discrete parts.</dd></div><div><dt>What I built</dt><dd>An R-2R ladder DAC (10 kΩ / 20 kΩ) switched by VN2222 / ZVP3306A pairs into an LM6482, a comparator, and the SAR search loop in Arduino C.</dd></div><div><dt>DAC test</dt><dd>Stepping through all 16 codes gave a clean staircase from 0 to about 2.1 V.</dd></div><div><dt>ADC test</dt><dd>With 0.5 V and 1.5 V inputs, the comparator flipped where the staircase crossed the input, and the converter followed a slow 1 Hz sine.</dd></div></dl>
   <p>A successive-approximation ADC guesses the input voltage one bit at a time. It sets the top bit, asks a comparator whether the input is higher or lower, keeps or clears the bit, and moves to the next one. Four bits means four guesses.</p>
@@ -507,7 +502,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
 <main id="audio-amp" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Three-stage audio amplifier</h1>
-  <div class="date">Fall 2026 · ECE 152 lab · TL081 · LM386 · LTspice</div>
   <p class="lede">A three-stage amplifier that plays music from a laptop through a speaker.</p>
   <dl class="glance"><div><dt>Problem</dt><dd>Play music from a laptop through an 8 Ω speaker.</dd></div><div><dt>What I built</dt><dd>A TL081 preamp with 1–5.5× gain, a two-stage RC low-pass filter and an LM386 power stage.</dd></div><div><dt>Key decisions</dt><dd>100 nF and 100 kΩ at the input for more than 10 kΩ of input impedance and a corner below 20 Hz. Checked the filter’s stage loading in LTspice.</dd></div><div><dt>Results</dt><dd>5.3× preamp gain measured, and a combined filter cutoff of about 96 Hz instead of 257 Hz per stage, matching the LTspice sweep.</dd></div></dl>
   <p>The music goes into a TL081 preamp, then a two-stage RC low-pass filter, then an LM386 power amp, and out of an 8 Ω speaker.</p>
@@ -528,7 +522,6 @@ body.home main#home .sec-h{text-align:left;font-size:28px;line-height:1.2;letter
 <main id="humanola" data-view hidden>
   <a class="back" href="#">← All projects</a>
   <h1>Summer at Humanola</h1>
-  <div class="date">May–August 2026 · Robotics Engineer Intern · San Francisco · Unitree G1 · AgileX Piper · LeRobot</div>
   <p class="lede">Humanola is an embodied-AI startup. I spent the summer getting robots to move and collecting data to teach them.</p>
   <dl class="glance"><div><dt>Problem</dt><dd>Robots learn tasks from human demonstrations, so the team needed ways to control robots and record that data.</dd></div><div><dt>What I built</dt><dd>NVIDIA SONIC whole-body VR teleoperation on a 29-DOF Unitree G1, and keyboard, gamepad and VR teleop plus a LeRobot recording pipeline for two AgileX Piper arms.</dd></div><div><dt>Results</dt><dd>Real-time teleop at 50 Hz, 300+ real-world episodes (one dataset published on Hugging Face), and GR00T N1.7 reaching 74% / 70% success over 58 simulated episodes.</dd></div></dl>
   <figure><video muted loop playsinline preload="metadata" playsinline muted poster="media/hm-g1-gantry.jpg" width="720" height="1280" style="max-width:360px"><source src="media/hm-g1-gantry.mp4" type="video/mp4"></video><figcaption>The G1 hanging from its safety gantry, moving its arms.</figcaption></figure>
